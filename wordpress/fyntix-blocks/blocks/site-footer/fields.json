@@ -26,5 +26,18 @@
   "img_vercel_d8ewmdaf": "/_nuxt/vercel.D8eWmdaF.svg",
   "img_webflow_certified_partner_d7obu9_o": "/_nuxt/webflow-certified-partner.D7oBu9_o.svg",
   "img_clutch_fyntix_profile_canada_2026": "/brand-assets/clutch-fyntix-profile-canada-2026.svg"
+ },
+ "links": {
+  "a_text": "/",
+  "a_work": "/work",
+  "a_services": "/services",
+  "a_services_pillar_search_and_ai_visibility": "/services#pillar-search-and-ai-visibility",
+  "a_services_pillar_paid_media_and_content": "/services#pillar-paid-media-and-content",
+  "a_about": "/about",
+  "a_feed": "/feed",
+  "a_careers": "/careers",
+  "a_privacy_policy": "/privacy-policy",
+  "a_terms": "/terms",
+  "a_clutch_co_profile_fyntix": "https://clutch.co/profile/fyntix"
  }
 }

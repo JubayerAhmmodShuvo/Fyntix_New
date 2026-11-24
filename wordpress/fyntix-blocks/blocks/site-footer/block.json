@@ -103,6 +103,50 @@
   "img_clutch_fyntix_profile_canada_2026": {
    "type": "string",
    "default": "/brand-assets/clutch-fyntix-profile-canada-2026.svg"
+  },
+  "a_text": {
+   "type": "string",
+   "default": "/"
+  },
+  "a_work": {
+   "type": "string",
+   "default": "/work"
+  },
+  "a_services": {
+   "type": "string",
+   "default": "/services"
+  },
+  "a_services_pillar_search_and_ai_visibility": {
+   "type": "string",
+   "default": "/services#pillar-search-and-ai-visibility"
+  },
+  "a_services_pillar_paid_media_and_content": {
+   "type": "string",
+   "default": "/services#pillar-paid-media-and-content"
+  },
+  "a_about": {
+   "type": "string",
+   "default": "/about"
+  },
+  "a_feed": {
+   "type": "string",
+   "default": "/feed"
+  },
+  "a_careers": {
+   "type": "string",
+   "default": "/careers"
+  },
+  "a_privacy_policy": {
+   "type": "string",
+   "default": "/privacy-policy"
+  },
+  "a_terms": {
+   "type": "string",
+   "default": "/terms"
+  },
+  "a_clutch_co_profile_fyntix": {
+   "type": "string",
+   "default": "https://clutch.co/profile/fyntix"
   }
  },
  "supports": {

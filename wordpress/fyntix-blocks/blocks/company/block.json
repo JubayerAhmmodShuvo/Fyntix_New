@@ -47,6 +47,10 @@
   "img_above_carousel_studio_session_gen": {
    "type": "string",
    "default": "/content-media/pages/about/above-carousel-studio-session.gen.jpg"
+  },
+  "a_about": {
+   "type": "string",
+   "default": "/about"
   }
  },
  "supports": {

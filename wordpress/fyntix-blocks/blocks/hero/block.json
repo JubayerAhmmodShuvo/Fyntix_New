@@ -43,6 +43,14 @@
   "t_our_work": {
    "type": "string",
    "default": "Our work"
+  },
+  "a_contact": {
+   "type": "string",
+   "default": "/contact"
+  },
+  "a_work": {
+   "type": "string",
+   "default": "/work"
   }
  },
  "supports": {

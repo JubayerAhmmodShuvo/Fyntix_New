@@ -167,6 +167,22 @@
   "img_kent_state_logo_white": {
    "type": "string",
    "default": "/content-media/work/kent-state-university/kent-state-logo-white.png"
+  },
+  "a_work_spartan_plumbing_google_ads_growth": {
+   "type": "string",
+   "default": "/work/spartan-plumbing/google-ads-growth"
+  },
+  "a_work_property_management_toronto_seo_gro": {
+   "type": "string",
+   "default": "/work/property-management-toronto/seo-growth"
+  },
+  "a_work_sidekik_saas_growth_marketing": {
+   "type": "string",
+   "default": "/work/sidekik/saas-growth-marketing"
+  },
+  "a_work_kent_state_university_higher_educat": {
+   "type": "string",
+   "default": "/work/kent-state-university/higher-education-growth"
   }
  },
  "supports": {

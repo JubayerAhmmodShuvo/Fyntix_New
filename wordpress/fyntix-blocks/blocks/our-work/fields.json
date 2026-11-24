@@ -42,5 +42,11 @@
   "img_sidekik_logo": "/content-media/work/sidekik/sidekik-logo.png",
   "img_students_celebration": "/content-media/work/kent-state-university/students-celebration.jpg",
   "img_kent_state_logo_white": "/content-media/work/kent-state-university/kent-state-logo-white.png"
+ },
+ "links": {
+  "a_work_spartan_plumbing_google_ads_growth": "/work/spartan-plumbing/google-ads-growth",
+  "a_work_property_management_toronto_seo_gro": "/work/property-management-toronto/seo-growth",
+  "a_work_sidekik_saas_growth_marketing": "/work/sidekik/saas-growth-marketing",
+  "a_work_kent_state_university_higher_educat": "/work/kent-state-university/higher-education-growth"
  }
 }

@@ -71,6 +71,14 @@
   "img_paid_content_icon": {
    "type": "string",
    "default": "/service-assets/paid-content-icon.svg"
+  },
+  "a_services_pillar_search_and_ai_visibility": {
+   "type": "string",
+   "default": "/services#pillar-search-and-ai-visibility"
+  },
+  "a_services_pillar_paid_media_and_content": {
+   "type": "string",
+   "default": "/services#pillar-paid-media-and-content"
   }
  },
  "supports": {

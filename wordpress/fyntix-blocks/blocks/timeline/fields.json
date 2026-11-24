@@ -45,5 +45,8 @@
  "images": {
   "img_f44fb0f3ff881c707f5d": "/images/taffy-process/f44fb0f3ff881c707f5d.webp",
   "img_7826f12d58e3dcf9a1b1": "/images/taffy-process/7826f12d58e3dcf9a1b1.png"
+ },
+ "links": {
+  "a_contact": "/contact"
  }
 }

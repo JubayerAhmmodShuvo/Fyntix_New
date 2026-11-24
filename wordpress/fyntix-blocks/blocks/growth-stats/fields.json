@@ -34,5 +34,8 @@
   "img_portrait_2": "/content-media/taffy-growth/portrait-2.webp",
   "img_portrait_3": "/content-media/taffy-growth/portrait-3.webp",
   "img_portrait_4": "/content-media/taffy-growth/portrait-4.webp"
+ },
+ "links": {
+  "a_work": "/work"
  }
 }

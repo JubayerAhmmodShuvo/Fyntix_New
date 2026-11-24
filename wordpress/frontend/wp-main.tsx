@@ -29,7 +29,7 @@ function jump(hash: string, smooth: boolean) {
   let id: string;
   try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
   const node = document.getElementById(id); if (!node) return;
-  const offset = (innerWidth < 768 ? 5.5 : 7) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const offset = location.pathname.replace(/\/+$/, '') === '/agent-run-websites' ? 72 : (innerWidth < 768 ? 5.5 : 7) * parseFloat(getComputedStyle(document.documentElement).fontSize);
   window.scrollTo({ top: scrollY + node.getBoundingClientRect().top - offset, behavior: smooth && !reduced() ? 'smooth' : 'instant' });
 }
 // Full page loads in WordPress; same-page hashes scroll like the original router.
@@ -58,7 +58,7 @@ if (app) {
   // Navigation is server-rendered by PHP from the same component and hydrated here.
   function Nav() {
     const [isIntro, setIntro] = useState(intro);
-    const [dark, setDark] = useState(scenePath === '/feed');
+    const [dark, setDark] = useState(['/feed', '/feed/press', '/brand', '/agent-run-websites'].includes(scenePath));
     useEffect(() => { setDarkNav = setDark; }, []);
     useEffect(() => { if (isIntro) { const t = setTimeout(() => setIntro(false), 1960); return () => clearTimeout(t); } }, [isIntro]);
     return <Navigation path={navPath} dark={dark} intro={isIntro} navigate={navigate} />;
@@ -94,5 +94,37 @@ if (app) {
     if (!link) return;
     event.preventDefault(); navigate(link.href);
   });
+  // Forms: the original preview only shows "cannot send"; in WordPress they post to
+  // the fyntix/v1/enquiry REST endpoint (capture phase, before content.tsx's handler).
+  const status = (host: HTMLElement, text: string, error = false) => {
+    let message = host.querySelector<HTMLElement>(':scope > [data-replica-status]');
+    if (!message) { message = document.createElement('p'); message.dataset.replicaStatus = ''; message.setAttribute('role', 'status'); host.append(message); }
+    message.className = `text-sm ${error ? 'text-ember' : 'text-haze-800'}`; message.textContent = text;
+  };
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !main.contains(form)) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (!form.reportValidity()) return;
+    const button = form.querySelector<HTMLButtonElement>('[type=submit]');
+    const host = button?.parentElement ?? form;
+    const first = form.querySelector<HTMLInputElement>('input[name=firstname][id]');
+    const data = new FormData(form);
+    data.set('form', first ? first.id.replace(/-first-name$/, '') : '');
+    data.set('page', location.href);
+    const file = form.querySelector<HTMLInputElement>('input[type=file]')?.files?.[0];
+    if (file) data.set('attachment', file);
+    const endpoint = (window as unknown as { __FYNTIX_ENQUIRY__?: string }).__FYNTIX_ENQUIRY__ || '/wp-json/fyntix/v1/enquiry';
+    if (button) button.disabled = true;
+    status(host, 'Sending…');
+    fetch(endpoint, { method: 'POST', body: data, credentials: 'same-origin' })
+      .then(async (response) => { const body = await response.json().catch(() => ({})) as { ok?: boolean; message?: string }; return { ok: response.ok && body.ok, message: body.message }; })
+      .then(({ ok, message }) => {
+        status(host, message || (ok ? "Thanks, your message has been sent. We'll be in touch shortly." : 'Something went wrong. Please try again.'), !ok);
+        if (ok) { form.reset(); form.querySelectorAll<HTMLSelectElement>('select[data-empty]').forEach((select) => select.setAttribute('data-empty', 'true')); form.querySelectorAll('input[type=file]').forEach((input) => input.dispatchEvent(new Event('change'))); }
+      })
+      .catch(() => status(host, 'Something went wrong. Please check your connection and try again.', true))
+      .finally(() => { if (button) button.disabled = false; });
+  }, true);
   void gsap; // keep gsap in the shared bundle for view code
 }

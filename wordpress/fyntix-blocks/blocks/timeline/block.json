@@ -179,6 +179,10 @@
   "img_7826f12d58e3dcf9a1b1": {
    "type": "string",
    "default": "/images/taffy-process/7826f12d58e3dcf9a1b1.png"
+  },
+  "a_contact": {
+   "type": "string",
+   "default": "/contact"
   }
  },
  "supports": {

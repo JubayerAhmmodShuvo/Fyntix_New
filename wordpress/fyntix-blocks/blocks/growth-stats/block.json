@@ -135,6 +135,10 @@
   "img_portrait_4": {
    "type": "string",
    "default": "/content-media/taffy-growth/portrait-4.webp"
+  },
+  "a_work": {
+   "type": "string",
+   "default": "/work"
   }
  },
  "supports": {

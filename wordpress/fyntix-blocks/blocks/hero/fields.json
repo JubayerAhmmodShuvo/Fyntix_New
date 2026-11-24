@@ -10,5 +10,9 @@
   "t_contact": "Contact",
   "t_our_work": "Our work"
  },
- "images": {}
+ "images": {},
+ "links": {
+  "a_contact": "/contact",
+  "a_work": "/work"
+ }
 }

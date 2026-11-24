@@ -12,5 +12,8 @@
   "img_about_carousel_team_roundtable_gen": "/content-media/pages/about/about-carousel-team-roundtable.gen.jpg",
   "img_above_carousel_session2_gen": "/content-media/pages/about/above-carousel-session2.gen.jpg",
   "img_above_carousel_studio_session_gen": "/content-media/pages/about/above-carousel-studio-session.gen.jpg"
+ },
+ "links": {
+  "a_about": "/about"
  }
 }
