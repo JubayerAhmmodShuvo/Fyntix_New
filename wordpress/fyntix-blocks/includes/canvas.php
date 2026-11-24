@@ -14,7 +14,7 @@ $fyntix_template_html = preg_replace( '#^\s*<div class="wp-site-blocks">(.*)</di
 	<meta charset="utf-8" />
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?>>
+<body<?php $fyntix_body_class = implode( ' ', get_body_class() ); echo '' !== $fyntix_body_class ? ' class="' . esc_attr( $fyntix_body_class ) . '"' : ''; ?>>
 <?php wp_body_open(); ?>
 <?php echo $fyntix_template_html; // phpcs:ignore ?>
 <?php wp_footer(); ?>

@@ -47,8 +47,11 @@ if (app) {
   const background = document.getElementById('canvas-wrapper') as HTMLDivElement;
   const blur = app.querySelector<HTMLElement>('.scroll-top-blur-bar');
   const intro = scenePath === '/' && app.dataset.intro === '1' && !reduced();
+  // same DOM as the original after boot: the route attributes are read once, then removed
+  app.removeAttribute('data-nav-path'); app.removeAttribute('data-scene-path'); app.removeAttribute('data-intro');
   viewport();
   document.documentElement.classList.add('glass-liquid-enabled');
+  background.removeAttribute('style'); // re-added by the style property below, as on the original
   background.style.backgroundColor = backgroundFor(scenePath);
 
   let showVideo: ShowVideo = () => {};
