@@ -11,7 +11,7 @@ $fyntix_template_html = preg_replace( '#^\s*<div class="wp-site-blocks">(.*)</di
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>" />
+	<meta charset="utf-8" />
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'FYNTIX_SETUP_VERSION', 3 );
-define( 'FYNTIX_REWRITE_VERSION', 3 );
+define( 'FYNTIX_REWRITE_VERSION', 4 );
 
 /** Homepage block markup: every section from the original home page, in order. */
 function fyntix_get_homepage_content() {
@@ -142,6 +142,7 @@ function fyntix_blocks_auto_setup( $force = false ) {
 		return;
 	}
 	update_option( 'fyntix_blocks_setup_version', FYNTIX_SETUP_VERSION ); // claim first: no double runs
+	$GLOBALS['fyntix_in_setup'] = true;
 
 	// Pretty permalinks: pages keep the original paths, posts live under /feed/.
 	update_option( 'permalink_structure', '/feed/%postname%/' );
@@ -254,6 +255,7 @@ add_action( 'init', function () {
 		}
 		// Unknown paths: a page lookup that 404s (verbose page rules would send them to the front page).
 		add_rewrite_rule( '^(.+?)/?$', 'index.php?error=404', 'bottom' );
+		fyntix_parity_rewrites();
 		flush_rewrite_rules( false );
 	}
 }, 99 );

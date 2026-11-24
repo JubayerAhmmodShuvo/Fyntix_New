@@ -1,0 +1,144 @@
+<?php
+/**
+ * Original-domain parity: the same <head> as the original index.html (icons,
+ * manifest, no WordPress extras), /site.webmanifest, /robots.txt, /sitemap.xml
+ * (indexable routes only, like the original) and 308 trailing-slash redirects.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// <head>: drop what WordPress adds that the original page does not have.
+add_action( 'init', function () {
+	remove_action( 'wp_head', 'wp_generator' );
+	remove_action( 'wp_head', 'rsd_link' );
+	remove_action( 'wp_head', 'wlwmanifest_link' );
+	remove_action( 'wp_head', 'rest_output_link_wp_head' );
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+	remove_action( 'wp_head', 'feed_links', 2 );
+	remove_action( 'wp_head', 'feed_links_extra', 3 );
+	remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head', 10 );
+	remove_action( 'wp_head', 'wp_resource_hints', 2 );
+	remove_action( 'wp_head', 'wp_site_icon', 99 );
+	remove_action( 'wp_head', 'wp_print_auto_sizes_contain_css_fix', 1 );
+	remove_action( 'wp_footer', 'wp_print_speculation_rules' );
+	remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+	remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+	add_filter( 'wp_speculation_rules_configuration', '__return_null' );
+} );
+
+// The original <body> has no classes (keep admin-bar's for logged-in editors).
+add_filter( 'body_class', function () {
+	return is_admin_bar_showing() ? array( 'admin-bar' ) : array();
+}, 999 );
+
+// Icons + manifest exactly as in the original index.html.
+add_action( 'wp_head', function () {
+	$pub = fyntix_public_url();
+	printf( '<link rel="icon" href="%s" type="image/png" sizes="16x16">' . "\n", esc_url( $pub . '/brand-assets/fyntix-y-transparent-16.png' ) );
+	printf( '<link rel="apple-touch-icon" href="%s" sizes="180x180">' . "\n", esc_url( $pub . '/brand-assets/fyntix-y-transparent-180.png' ) );
+	printf( '<link rel="manifest" href="%s">' . "\n", esc_url( home_url( '/site.webmanifest' ) ) );
+}, 1 );
+
+/* ---------- /site.webmanifest, /robots.txt, /sitemap.xml ---------- */
+
+add_filter( 'query_vars', function ( $vars ) {
+	$vars[] = 'fyntix_file';
+	return $vars;
+} );
+
+function fyntix_parity_rewrites() {
+	add_rewrite_rule( '^site\.webmanifest$', 'index.php?fyntix_file=manifest', 'top' );
+	add_rewrite_rule( '^sitemap\.xml$', 'index.php?fyntix_file=sitemap', 'top' );
+}
+add_action( 'init', 'fyntix_parity_rewrites', 1 );
+
+// Core's wp-sitemap.xml is replaced by the original-style /sitemap.xml.
+add_filter( 'wp_sitemaps_enabled', '__return_false' );
+
+add_action( 'template_redirect', function () {
+	$file = get_query_var( 'fyntix_file' );
+	if ( 'manifest' === $file ) {
+		$m = json_decode( fyntix_chrome( 'site.webmanifest' ), true );
+		foreach ( $m['icons'] as &$icon ) {
+			$icon['src'] = fyntix_public_url() . $icon['src'];
+		}
+		$m['start_url'] = wp_make_link_relative( home_url( '/' ) );
+		$m['scope']     = $m['start_url'];
+		status_header( 200 );
+		header( 'Content-Type: application/manifest+json; charset=utf-8' );
+		echo wp_json_encode( $m, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); // phpcs:ignore
+		exit;
+	}
+	if ( 'sitemap' === $file ) {
+		status_header( 200 );
+		header( 'Content-Type: application/xml' );
+		echo fyntix_sitemap_xml(); // phpcs:ignore
+		exit;
+	}
+}, 0 );
+
+/**
+ * Indexable URLs in the original sitemap order (src/data/routes.json order),
+ * then any new pages/posts. lastmod is the original route date until the
+ * page is edited in WordPress, then its modified date.
+ */
+function fyntix_sitemap_xml() {
+	$hidden = array_flip( fyntix_hidden_ids() );
+	$all    = fyntix_routes();
+	$order  = array_flip( array_keys( $all['routes'] ) );
+	$front  = (int) get_option( 'page_on_front' );
+	$blog   = (int) get_option( 'page_for_posts' );
+	$posts  = get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => 'publish', 'numberposts' => -1, 'has_password' => false, 'orderby' => 'date', 'order' => 'ASC' ) );
+	$rows   = array();
+	foreach ( $posts as $i => $p ) {
+		if ( isset( $hidden[ $p->ID ] ) || '' !== $p->post_password ) {
+			continue;
+		}
+		$route = (string) get_post_meta( $p->ID, '_fyntix_route', true );
+		$url   = $p->ID === $front ? home_url( '/' ) : ( $p->ID === $blog ? home_url( '/feed/' ) : get_permalink( $p ) );
+		$mod   = get_post_modified_time( 'Y-m-d', false, $p );
+		if ( '' !== $route && ! get_post_meta( $p->ID, '_fyntix_edited', true ) ) {
+			$r   = fyntix_route( $route );
+			$mod = $r['modified'] ?? $mod;
+		}
+		$rows[] = array( isset( $order[ $route ] ) ? $order[ $route ] : 100000 + $i, $url, $mod );
+	}
+	usort( $rows, function ( $a, $b ) {
+		return $a[0] <=> $b[0];
+	} );
+	$out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+	foreach ( $rows as $row ) {
+		$out .= '  <url><loc>' . esc_url( $row[1] ) . '</loc><lastmod>' . esc_html( $row[2] ) . '</lastmod></url>' . "\n";
+	}
+	return $out . "</urlset>\n";
+}
+
+// Remember edits made in WordPress (not by the importer) for sitemap lastmod.
+add_action( 'post_updated', function ( $id ) {
+	if ( empty( $GLOBALS['fyntix_in_setup'] ) && get_post_meta( $id, '_fyntix_route', true ) ) {
+		update_post_meta( $id, '_fyntix_edited', 1 );
+	}
+} );
+
+// robots.txt: the original file, with this site's sitemap URL.
+add_filter( 'robots_txt', function ( $output, $public ) {
+	if ( ! $public ) {
+		return $output;
+	}
+	$txt = fyntix_chrome( 'robots.txt' );
+	$txt = preg_replace( '/^Sitemap:.*$/m', 'Sitemap: ' . home_url( '/sitemap.xml' ), $txt );
+	return $txt;
+}, 99, 2 );
+
+// Trailing-slash redirects are 308 on the original (Vercel trailingSlash: true).
+add_filter( 'wp_redirect_status', function ( $status, $location ) {
+	if ( 301 !== (int) $status || is_admin() ) {
+		return $status;
+	}
+	$req = ( is_ssl() ? 'https://' : 'http://' ) . ( $_SERVER['HTTP_HOST'] ?? '' ) . ( $_SERVER['REQUEST_URI'] ?? '' ); // phpcs:ignore
+	$req = strtok( $req, '?' );
+	$loc = strtok( $location, '?' );
+	return trailingslashit( $req ) === $loc && $req !== $loc ? 308 : $status;
+}, 10, 2 );

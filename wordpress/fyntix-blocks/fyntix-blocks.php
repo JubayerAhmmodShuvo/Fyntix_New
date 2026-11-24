@@ -27,6 +27,7 @@ require_once FYNTIX_BLOCKS_PATH . 'includes/blog.php';
 require_once FYNTIX_BLOCKS_PATH . 'includes/enquiry.php';
 require_once FYNTIX_BLOCKS_PATH . 'includes/auto-setup.php';
 require_once FYNTIX_BLOCKS_PATH . 'includes/seo.php';
+require_once FYNTIX_BLOCKS_PATH . 'includes/parity.php';
 
 /** Public asset base (mirrors the React site's /public folder). */
 function fyntix_public_url() {

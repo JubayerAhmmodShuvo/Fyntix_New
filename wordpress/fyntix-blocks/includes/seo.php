@@ -66,7 +66,7 @@ function fyntix_seo_current() {
 }
 
 add_filter( 'pre_get_document_title', function ( $title ) {
-	return fyntix_seo_enabled() ? fyntix_seo_current()['title'] : $title;
+	return fyntix_seo_enabled() ? htmlspecialchars( fyntix_seo_current()['title'], ENT_NOQUOTES, 'UTF-8', false ) : $title;
 }, 20 );
 
 add_action( 'wp', function () {

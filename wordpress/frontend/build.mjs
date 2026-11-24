@@ -57,6 +57,8 @@ for (const p of [...Object.keys(allRoutes), '/feed/__post', '/__none']) {
 }
 fs.rmSync(ssrOut, { recursive: true, force: true });
 used.add('/brand-assets/logos/wordmark/fyntix-navbar.png');
+// head icons, manifest icons and the social preview image (index.html / site.webmanifest / seo.ts)
+for (const f of ['fyntix-y-transparent-16.png', 'fyntix-y-transparent-32.png', 'fyntix-y-transparent-180.png', 'fyntix-y-transparent-192.png', 'fyntix-y-transparent-512.png', 'fyntix-social.png']) used.add('/brand-assets/' + f);
 
 // ---------- 3. blocks from the original page data ----------
 const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp|#39);/gi, (m, e) => {
@@ -185,6 +187,9 @@ for (const [name, title, index] of blocks.home) {
   const site = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/site.json'), 'utf8'));
   fs.writeFileSync(path.join(chrome, 'seo.json'), JSON.stringify({ home: routes['/'], feed: routes['/feed'], site }, null, 1));
 }
+// site.webmanifest and robots.txt from the original public/ folder (served by includes/parity.php)
+fs.copyFileSync(path.join(pub, 'site.webmanifest'), path.join(chrome, 'site.webmanifest'));
+fs.copyFileSync(path.join(pub, 'robots.txt'), path.join(chrome, 'robots.txt'));
 // main classes for the shell
 fs.writeFileSync(path.join(chrome, 'page-classes.json'), JSON.stringify({ home: home.classes, feed: JSON.parse(fs.readFileSync(path.join(pub, 'page-data/feed.json'), 'utf8')).classes }));
 // home posters / logos used by motion.ts at runtime
