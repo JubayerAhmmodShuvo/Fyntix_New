@@ -1,0 +1,61 @@
+{
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/company",
+ "title": "Fyntix: Our company",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Our company\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_our_company": {
+   "type": "string",
+   "default": "Our Company"
+  },
+  "t_fyntix_is_built_on_a_simple": {
+   "type": "string",
+   "default": "Fyntix is built on a simple belief: the best work happens when technology, design, and people are part of the same conversation."
+  },
+  "t_read_more": {
+   "type": "string",
+   "default": "Read more"
+  },
+  "img_about_carousel_meeting_gen": {
+   "type": "string",
+   "default": "/content-media/pages/about/about-carousel-meeting.gen.jpg"
+  },
+  "img_about_carousel_new_office_gen": {
+   "type": "string",
+   "default": "/content-media/pages/about/about-carousel-new-office.gen.jpg"
+  },
+  "img_about_carousel_office_gen": {
+   "type": "string",
+   "default": "/content-media/pages/about/about-carousel-office.gen.jpg"
+  },
+  "img_about_carousel_office2_gen": {
+   "type": "string",
+   "default": "/content-media/pages/about/about-carousel-office2.gen.jpg"
+  },
+  "img_about_carousel_team_roundtable_gen": {
+   "type": "string",
+   "default": "/content-media/pages/about/about-carousel-team-roundtable.gen.jpg"
+  },
+  "img_above_carousel_session2_gen": {
+   "type": "string",
+   "default": "/content-media/pages/about/above-carousel-session2.gen.jpg"
+  },
+  "img_above_carousel_studio_session_gen": {
+   "type": "string",
+   "default": "/content-media/pages/about/above-carousel-studio-session.gen.jpg"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
+}

@@ -1,40 +1,181 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "fyntix/our-work",
-  "title": "Our Work (Case Studies)",
-  "category": "fyntix",
-  "icon": "portfolio",
-  "description": "Display case study cards with metrics",
-  "keywords": ["work", "case studies", "portfolio", "projects"],
-  "textdomain": "fyntix-blocks",
-  "attributes": {
-    "title": {
-      "type": "string",
-      "default": "Our work"
-    },
-    "subtitle": {
-      "type": "string",
-      "default": "From pilots to products people use every day."
-    },
-    "caseStudies": {
-      "type": "array",
-      "default": [
-        {
-          "title": "Search ads. Real jobs.",
-          "description": "A focused Google Search programme, with a detailed view of enquiries, bookings and business growth.",
-          "metric": "$33.7k",
-          "metricLabel": "Google Ads spend",
-          "image": "",
-          "link": "/work"
-        }
-      ]
-    }
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/our-work",
+ "title": "Fyntix: Our work",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Our work\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_our_work": {
+   "type": "string",
+   "default": "Our work."
   },
-  "supports": {
-    "align": ["full"],
-    "anchor": true
+  "t_from_pilots_to": {
+   "type": "string",
+   "default": "From pilots to"
   },
-  "viewScript": "file:../../build/blocks/our-work/view.js",
-  "render": "file:./render.php"
+  "t_products": {
+   "type": "string",
+   "default": "products"
+  },
+  "t_people_use_every_day": {
+   "type": "string",
+   "default": "people use every day."
+  },
+  "t_506k_company_revenue": {
+   "type": "string",
+   "default": "$506k company revenue"
+  },
+  "t_33_7k_google_ads_spend": {
+   "type": "string",
+   "default": "$33.7k Google Ads spend"
+  },
+  "t_spartan_plumbing": {
+   "type": "string",
+   "default": "Spartan Plumbing"
+  },
+  "t_search_ads_real_jobs": {
+   "type": "string",
+   "default": "Search ads. Real jobs."
+  },
+  "t_a_focused_google_search_programme_with": {
+   "type": "string",
+   "default": "A focused Google Search programme, with a detailed view of enquiries, bookings and business growth."
+  },
+  "t_july_2026_google_search_ads": {
+   "type": "string",
+   "default": "July 2026 · Google Search Ads"
+  },
+  "t_view_case_study": {
+   "type": "string",
+   "default": "View case study"
+  },
+  "t_124_more_consultations": {
+   "type": "string",
+   "default": "124% more consultations"
+  },
+  "t_47_more_organic_search_clicks": {
+   "type": "string",
+   "default": "47% more organic search clicks"
+  },
+  "t_property_management_toronto": {
+   "type": "string",
+   "default": "Property Management Toronto"
+  },
+  "t_local_search_more_booked_consultations": {
+   "type": "string",
+   "default": "Local search. More booked consultations."
+  },
+  "t_technical_seo_local_content_and_a": {
+   "type": "string",
+   "default": "Technical SEO, local content and a clearer path from search to enquiry."
+  },
+  "t_124_more_booked_consultations": {
+   "type": "string",
+   "default": "124% more booked consultations"
+  },
+  "t_30_35_monthly_growth_42_email": {
+   "type": "string",
+   "default": "30–35% monthly growth · 42% email opens"
+  },
+  "t_4_5_email_click_through": {
+   "type": "string",
+   "default": "4–5% email click-through"
+  },
+  "t_sidekik": {
+   "type": "string",
+   "default": "Sidekik"
+  },
+  "t_launch_visibility_lasting_growth": {
+   "type": "string",
+   "default": "Launch visibility. Lasting growth."
+  },
+  "t_search_conversion_and_lifecycle_marketin": {
+   "type": "string",
+   "default": "Search, conversion and lifecycle marketing for a growing B2B SaaS."
+  },
+  "t_b2b_saas_search_lifecycle_marketing": {
+   "type": "string",
+   "default": "B2B SaaS · Search & lifecycle marketing"
+  },
+  "t_6_4_reported_roi_2017": {
+   "type": "string",
+   "default": "6.4× reported ROI · 2017"
+  },
+  "t_more_interest_more_enquiries": {
+   "type": "string",
+   "default": "More interest. More enquiries."
+  },
+  "t_135": {
+   "type": "string",
+   "default": "+135%"
+  },
+  "t_overall_leads": {
+   "type": "string",
+   "default": "overall leads"
+  },
+  "t_2017_vs_2016": {
+   "type": "string",
+   "default": "2017 vs. 2016"
+  },
+  "t_seo_ppc_conversion": {
+   "type": "string",
+   "default": "SEO · PPC · Conversion"
+  },
+  "t_kent_state_university": {
+   "type": "string",
+   "default": "Kent State University"
+  },
+  "t_seo_paid_search_and_conversion_design": {
+   "type": "string",
+   "default": "SEO, paid search and conversion design for graduate business programmes."
+  },
+  "t_135_more_leads_2017_vs_2016": {
+   "type": "string",
+   "default": "135% more leads · 2017 vs. 2016"
+  },
+  "img_plumber_thumbnail": {
+   "type": "string",
+   "default": "/content-media/work/spartan-plumbing/plumber-thumbnail.jpg"
+  },
+  "img_spartan_logo": {
+   "type": "string",
+   "default": "/content-media/work/spartan-plumbing/spartan-logo.webp"
+  },
+  "img_toronto_thumbnail": {
+   "type": "string",
+   "default": "/content-media/work/property-management-toronto/toronto-thumbnail.jpg"
+  },
+  "img_pmt_logo_rgb": {
+   "type": "string",
+   "default": "/content-media/work/property-management-toronto/pmt-logo-rgb.jpg"
+  },
+  "img_salon_thumbnail": {
+   "type": "string",
+   "default": "/content-media/work/sidekik/salon-thumbnail.png"
+  },
+  "img_sidekik_logo": {
+   "type": "string",
+   "default": "/content-media/work/sidekik/sidekik-logo.png"
+  },
+  "img_students_celebration": {
+   "type": "string",
+   "default": "/content-media/work/kent-state-university/students-celebration.jpg"
+  },
+  "img_kent_state_logo_white": {
+   "type": "string",
+   "default": "/content-media/work/kent-state-university/kent-state-logo-white.png"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
 }

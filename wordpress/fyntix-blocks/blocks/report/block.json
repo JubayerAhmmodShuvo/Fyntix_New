@@ -1,0 +1,313 @@
+{
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/report",
+ "title": "Fyntix: Weekly report",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Weekly report\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_a_report_you_ll": {
+   "type": "string",
+   "default": "A report you’ll"
+  },
+  "t_actually_read": {
+   "type": "string",
+   "default": "actually read"
+  },
+  "t_one_page_every_monday_what_grew": {
+   "type": "string",
+   "default": "One page, every Monday: what grew, what flopped and what we’re filming next."
+  },
+  "t_halcyon_skin_follower_growth": {
+   "type": "string",
+   "default": "Halcyon Skin · Follower growth"
+  },
+  "t_week": {
+   "type": "string",
+   "default": "Week"
+  },
+  "t_month": {
+   "type": "string",
+   "default": "Month"
+  },
+  "t_year": {
+   "type": "string",
+   "default": "Year"
+  },
+  "t_212k_followers": {
+   "type": "string",
+   "default": "212K followers"
+  },
+  "t_212": {
+   "type": "string",
+   "default": "212"
+  },
+  "t_k": {
+   "type": "string",
+   "default": "K"
+  },
+  "t_followers": {
+   "type": "string",
+   "default": "followers"
+  },
+  "t_25_since_may": {
+   "type": "string",
+   "default": "▲ 25× since May"
+  },
+  "t_glass_skin_reel": {
+   "type": "string",
+   "default": "Glass skin reel"
+  },
+  "t_2_1m_views_sep_3": {
+   "type": "string",
+   "default": "▶ 2.1M views · Sep 3"
+  },
+  "t_dec": {
+   "type": "string",
+   "default": "Dec"
+  },
+  "t_jan": {
+   "type": "string",
+   "default": "Jan"
+  },
+  "t_feb": {
+   "type": "string",
+   "default": "Feb"
+  },
+  "t_mar": {
+   "type": "string",
+   "default": "Mar"
+  },
+  "t_apr": {
+   "type": "string",
+   "default": "Apr"
+  },
+  "t_may": {
+   "type": "string",
+   "default": "May"
+  },
+  "t_jun": {
+   "type": "string",
+   "default": "Jun"
+  },
+  "t_jul": {
+   "type": "string",
+   "default": "Jul"
+  },
+  "t_aug": {
+   "type": "string",
+   "default": "Aug"
+  },
+  "t_sep": {
+   "type": "string",
+   "default": "Sep"
+  },
+  "t_oct": {
+   "type": "string",
+   "default": "Oct"
+  },
+  "t_nov": {
+   "type": "string",
+   "default": "Nov"
+  },
+  "t_views_this_month": {
+   "type": "string",
+   "default": "Views this month"
+  },
+  "t_32": {
+   "type": "string",
+   "default": "▲ 32%"
+  },
+  "t_4_8m": {
+   "type": "string",
+   "default": "4.8M"
+  },
+  "t_4_8": {
+   "type": "string",
+   "default": "4.8"
+  },
+  "t_m": {
+   "type": "string",
+   "default": "M"
+  },
+  "t_up_from_3_6m_in_october": {
+   "type": "string",
+   "default": "Up from 3.6M in October"
+  },
+  "t_avg_watch_time": {
+   "type": "string",
+   "default": "Avg watch time"
+  },
+  "t_2_1s": {
+   "type": "string",
+   "default": "▲ 2.1s"
+  },
+  "t_14_6s": {
+   "type": "string",
+   "default": "14.6s"
+  },
+  "t_14_6": {
+   "type": "string",
+   "default": "14.6"
+  },
+  "t_s": {
+   "type": "string",
+   "default": "s"
+  },
+  "t_71_of_viewers_watch_to_the": {
+   "type": "string",
+   "default": "71% of viewers watch to the end"
+  },
+  "t_top_posts_this_month": {
+   "type": "string",
+   "default": "Top posts this month"
+  },
+  "t_the_ones_to_remake": {
+   "type": "string",
+   "default": "the ones to remake"
+  },
+  "t_1": {
+   "type": "string",
+   "default": "1"
+  },
+  "t_2_1m": {
+   "type": "string",
+   "default": "▶ 2.1M"
+  },
+  "t_3_steps_to_glass_skin": {
+   "type": "string",
+   "default": "3 steps to glass skin"
+  },
+  "t_2": {
+   "type": "string",
+   "default": "2"
+  },
+  "t_1_4m": {
+   "type": "string",
+   "default": "▶ 1.4M"
+  },
+  "t_the_10_second_mascara_trick": {
+   "type": "string",
+   "default": "The 10-second mascara trick"
+  },
+  "t_3": {
+   "type": "string",
+   "default": "3"
+  },
+  "t_864k": {
+   "type": "string",
+   "default": "▶ 864K"
+  },
+  "t_what_i_d_buy_with_50": {
+   "type": "string",
+   "default": "What I’d buy with $50"
+  },
+  "t_where_views_came_from": {
+   "type": "string",
+   "default": "Where views came from"
+  },
+  "t_tiktok": {
+   "type": "string",
+   "default": "TikTok"
+  },
+  "t_54": {
+   "type": "string",
+   "default": "54%"
+  },
+  "t_instagram": {
+   "type": "string",
+   "default": "Instagram"
+  },
+  "t_28": {
+   "type": "string",
+   "default": "28%"
+  },
+  "t_youtube": {
+   "type": "string",
+   "default": "YouTube"
+  },
+  "t_12": {
+   "type": "string",
+   "default": "12%"
+  },
+  "t_linkedin": {
+   "type": "string",
+   "default": "LinkedIn"
+  },
+  "t_6": {
+   "type": "string",
+   "default": "6%"
+  },
+  "t_tiktok_9_pts_vs_october": {
+   "type": "string",
+   "default": "TikTok ▲ 9 pts vs October"
+  },
+  "t_so_we_re_doubling_down": {
+   "type": "string",
+   "default": "so we’re doubling down"
+  },
+  "t_filming_next_week": {
+   "type": "string",
+   "default": "Filming next week"
+  },
+  "t_glass_skin_part_2": {
+   "type": "string",
+   "default": "Glass skin, part 2"
+  },
+  "t_mascara_myths_busted": {
+   "type": "string",
+   "default": "Mascara myths, busted"
+  },
+  "t_founder_q_a_with_priya": {
+   "type": "string",
+   "default": "Founder Q&A with Priya"
+  },
+  "t_approve_by_friday": {
+   "type": "string",
+   "default": "Approve by Friday"
+  },
+  "t_report_sent": {
+   "type": "string",
+   "default": "Report sent"
+  },
+  "t_monday_9_00": {
+   "type": "string",
+   "default": "Monday 9:00"
+  },
+  "t_halcyon_skin_november_recap_is_in": {
+   "type": "string",
+   "default": "Halcyon Skin · November recap is in your inbox"
+  },
+  "img_51e869f3a3721824632b": {
+   "type": "string",
+   "default": "/images/taffy-report/51e869f3a3721824632b.webp"
+  },
+  "img_fd37acef1b194abe3fd3": {
+   "type": "string",
+   "default": "/images/taffy-report/fd37acef1b194abe3fd3.jpg"
+  },
+  "img_8c70a7a91d36c1ca5e37": {
+   "type": "string",
+   "default": "/images/taffy-report/8c70a7a91d36c1ca5e37.jpg"
+  },
+  "img_6699e416a2845e71e272": {
+   "type": "string",
+   "default": "/images/taffy-report/6699e416a2845e71e272.jpg"
+  },
+  "img_2aa74846df4f37adee68": {
+   "type": "string",
+   "default": "/images/taffy-report/2aa74846df4f37adee68.png"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
+}

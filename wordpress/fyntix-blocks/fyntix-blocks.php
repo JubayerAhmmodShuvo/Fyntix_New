@@ -1,15 +1,13 @@
 <?php
 /**
- * Plugin Name: Fyntix Custom Blocks
+ * Plugin Name: Fyntix Blocks
  * Plugin URI: https://fyntix.com
- * Description: Custom Gutenberg blocks for Fyntix website sections
- * Version: 1.0.0
+ * Description: The original Fyntix site sections as server-rendered Gutenberg blocks, with the original CSS, Three.js particles, GSAP motion, tabs and carousels.
+ * Version: 2.0.0
  * Author: Fyntix Team
- * Author URI: https://fyntix.com
  * License: GPL v2 or later
- * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: fyntix-blocks
- * Requires at least: 6.9
+ * Requires at least: 6.5
  * Requires PHP: 8.0
  */
 
@@ -17,95 +15,102 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FYNTIX_BLOCKS_VERSION', '1.0.0' );
+define( 'FYNTIX_BLOCKS_VERSION', '2.0.0' );
+define( 'FYNTIX_BLOCKS_FILE', __FILE__ );
 define( 'FYNTIX_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FYNTIX_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 
-// Include auto-setup
+require_once FYNTIX_BLOCKS_PATH . 'includes/render.php';
+require_once FYNTIX_BLOCKS_PATH . 'includes/blog.php';
 require_once FYNTIX_BLOCKS_PATH . 'includes/auto-setup.php';
 
-/**
- * Register all custom blocks
- */
-function fyntix_blocks_register() {
-	$blocks = array(
-		'hero',
-		'logo-strip',
-		'growth-stats',
-		'platform-results',
-		'services-pillar',
-		'timeline',
-		'report-mockup',
-		'testimonials',
-		'cta',
-		'our-work',
-	);
+/** Public asset base (mirrors the React site's /public folder). */
+function fyntix_public_url() {
+	return untrailingslashit( FYNTIX_BLOCKS_URL . 'public' );
+}
 
-	foreach ( $blocks as $block ) {
-		register_block_type( FYNTIX_BLOCKS_PATH . 'blocks/' . $block );
+/** Asset version derived from build output so caches bust on rebuild. */
+function fyntix_asset_version( $rel ) {
+	$file = FYNTIX_BLOCKS_PATH . $rel;
+	return file_exists( $file ) ? (string) filemtime( $file ) : FYNTIX_BLOCKS_VERSION;
+}
+
+add_action( 'init', function () {
+	foreach ( glob( FYNTIX_BLOCKS_PATH . 'blocks/*/block.json' ) as $json ) {
+		register_block_type( dirname( $json ) );
 	}
-}
-add_action( 'init', 'fyntix_blocks_register' );
 
-/**
- * Enqueue block assets for frontend
- */
-function fyntix_blocks_enqueue_assets() {
-	// Enqueue block styles
-	wp_enqueue_style(
-		'fyntix-blocks-style',
-		FYNTIX_BLOCKS_URL . 'build/style.css',
-		array(),
-		FYNTIX_BLOCKS_VERSION
-	);
-
-	// Enqueue block scripts
-	wp_enqueue_script(
-		'fyntix-blocks-script',
-		FYNTIX_BLOCKS_URL . 'build/blocks.js',
-		array(),
-		FYNTIX_BLOCKS_VERSION,
-		true
-	);
-}
-add_action( 'wp_enqueue_scripts', 'fyntix_blocks_enqueue_assets' );
-
-/**
- * Enqueue block editor assets
- */
-function fyntix_blocks_enqueue_editor_assets() {
-	// Enqueue editor styles
-	wp_enqueue_style(
-		'fyntix-blocks-editor-style',
-		FYNTIX_BLOCKS_URL . 'build/editor.css',
-		array( 'wp-edit-blocks' ),
-		FYNTIX_BLOCKS_VERSION
-	);
-
-	// Enqueue editor scripts
-	wp_enqueue_script(
-		'fyntix-blocks-editor-script',
-		FYNTIX_BLOCKS_URL . 'build/editor.js',
-		array( 'wp-blocks', 'wp-element', 'wp-editor', 'wp-components', 'wp-i18n' ),
-		FYNTIX_BLOCKS_VERSION,
-		true
-	);
-}
-add_action( 'enqueue_block_editor_assets', 'fyntix_blocks_enqueue_editor_assets' );
-
-/**
- * Register block category
- */
-function fyntix_blocks_category( $categories ) {
-	return array_merge(
-		array(
-			array(
-				'slug'  => 'fyntix',
-				'title' => __( 'Fyntix Blocks', 'fyntix-blocks' ),
-				'icon'  => 'star-filled',
-			),
+	register_block_type( 'fyntix/app', array(
+		'title'           => 'Fyntix: Page shell',
+		'category'        => 'fyntix',
+		'attributes'      => array(
+			'navPath'   => array( 'type' => 'string', 'default' => '/' ),
+			'scenePath' => array( 'type' => 'string', 'default' => '/' ),
+			'shell'     => array( 'type' => 'string', 'default' => 'home' ),
 		),
-		$categories
-	);
-}
-add_filter( 'block_categories_all', 'fyntix_blocks_category', 10, 2 );
+		'supports'        => array( 'html' => false, 'className' => false ),
+		'render_callback' => 'fyntix_render_app',
+		'editor_script'   => 'fyntix-blocks-editor',
+	) );
+	register_block_type( 'fyntix/page-content', array(
+		'title'           => 'Fyntix: Page sections',
+		'category'        => 'fyntix',
+		'supports'        => array( 'html' => false, 'className' => false ),
+		'render_callback' => 'fyntix_render_page_content',
+		'editor_script'   => 'fyntix-blocks-editor',
+	) );
+
+	// Shared script handles: one app module that imports the single Three.js chunk.
+	wp_register_style( 'fyntix-app', FYNTIX_BLOCKS_URL . 'assets/app/fyntix-app.css', array(), fyntix_asset_version( 'assets/app/fyntix-app.css' ) );
+	wp_register_style( 'fyntix-app-editor', FYNTIX_BLOCKS_URL . 'editor/editor.css', array( 'fyntix-app' ), fyntix_asset_version( 'editor/editor.css' ) );
+	if ( function_exists( 'wp_register_script_module' ) ) {
+		wp_register_script_module( 'fyntix-three', FYNTIX_BLOCKS_URL . 'assets/app/fyntix-three.js', array(), fyntix_asset_version( 'assets/app/fyntix-three.js' ) );
+		wp_register_script_module( 'fyntix-app', FYNTIX_BLOCKS_URL . 'assets/app/fyntix-app.js', array( 'fyntix-three' ), fyntix_asset_version( 'assets/app/fyntix-app.js' ) );
+	}
+	wp_register_script( 'fyntix-blocks-editor', FYNTIX_BLOCKS_URL . 'editor/editor.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n' ), fyntix_asset_version( 'editor/editor.js' ), true );
+} );
+
+add_filter( 'block_categories_all', function ( $categories ) {
+	array_unshift( $categories, array( 'slug' => 'fyntix', 'title' => __( 'Fyntix', 'fyntix-blocks' ), 'icon' => null ) );
+	return $categories;
+} );
+
+/** Front end: original stylesheet + app module, and drop core CSS that would override it. */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	wp_enqueue_style( 'fyntix-app' );
+	if ( function_exists( 'wp_enqueue_script_module' ) ) {
+		wp_enqueue_script_module( 'fyntix-app' );
+	}
+	// theme.json global styles and core block CSS are unlayered and would beat the
+	// original Tailwind layers (e.g. link underlines); the original markup needs neither.
+	wp_dequeue_style( 'global-styles' );
+	wp_dequeue_style( 'classic-theme-styles' );
+	if ( ! is_singular( 'post' ) ) {
+		wp_dequeue_style( 'wp-block-library' );
+		wp_dequeue_style( 'wp-block-library-theme' );
+	}
+}, 100 );
+
+add_action( 'wp_head', function () {
+	$pub = fyntix_public_url();
+	printf( "<script>window.__FYNTIX_PUBLIC__=%s;</script>\n", wp_json_encode( $pub ) );
+	echo '<meta name="theme-color" content="#f7f7f7">' . "\n";
+	foreach ( array( 'InterDisplay-Regular.woff2', 'InterDisplay-Medium.woff2' ) as $font ) {
+		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $pub . '/fonts/' . $font ) );
+	}
+	printf( '<link rel="preload" as="image" href="%s">' . "\n", esc_url( $pub . '/brand-assets/logos/wordmark/fyntix-navbar.png' ) );
+	printf( '<link rel="icon" href="%s" type="image/png" sizes="32x32">' . "\n", esc_url( $pub . '/brand-assets/fyntix-y-transparent-32.png' ) );
+}, 1 );
+
+/** Editor: generic inspector for every section block (edit copy + images). */
+add_action( 'enqueue_block_editor_assets', function () {
+	$blocks = array();
+	foreach ( glob( FYNTIX_BLOCKS_PATH . 'blocks/*/fields.json' ) as $json ) {
+		$name            = 'fyntix/' . basename( dirname( $json ) );
+		$blocks[ $name ] = json_decode( file_get_contents( $json ), true ); // phpcs:ignore
+	}
+	wp_add_inline_script( 'fyntix-blocks-editor', 'window.fyntixBlocks=' . wp_json_encode( array( 'blocks' => $blocks, 'publicUrl' => fyntix_public_url() ) ) . ';', 'before' );
+} );

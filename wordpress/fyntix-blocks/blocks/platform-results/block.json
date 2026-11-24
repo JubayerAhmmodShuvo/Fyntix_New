@@ -1,47 +1,201 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "fyntix/platform-results",
-  "title": "Platform Results",
-  "category": "fyntix",
-  "icon": "chart-bar",
-  "description": "Display platform-specific results with tabs",
-  "keywords": ["results", "case studies", "platforms", "tabs"],
-  "textdomain": "fyntix-blocks",
-  "attributes": {
-    "title": {
-      "type": "string",
-      "default": "Results you can see, post by post"
-    },
-    "subtitle": {
-      "type": "string",
-      "default": "Pick a platform. Every case is a real client account."
-    },
-    "results": {
-      "type": "array",
-      "default": [
-        {
-          "platform": "Instagram",
-          "metric": "248K",
-          "description": "orders from one Reel"
-        },
-        {
-          "platform": "TikTok",
-          "metric": "1.1M",
-          "description": "views in first week"
-        },
-        {
-          "platform": "YouTube",
-          "metric": "18K",
-          "description": "conversions tracked"
-        }
-      ]
-    }
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/platform-results",
+ "title": "Fyntix: Platform results",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Platform results\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_results_you_can_see": {
+   "type": "string",
+   "default": "Results you can see,"
   },
-  "supports": {
-    "align": ["full", "wide"],
-    "anchor": true
+  "t_post_by_post": {
+   "type": "string",
+   "default": "post by post"
   },
-  "viewScript": "file:../../build/blocks/platform-results/view.js",
-  "render": "file:./render.php"
+  "t_pick_a_platform_every_case_is": {
+   "type": "string",
+   "default": "Pick a platform. Every case is a real client account, with the numbers to prove it."
+  },
+  "t_reels": {
+   "type": "string",
+   "default": "Reels"
+  },
+  "t_248k": {
+   "type": "string",
+   "default": "248K"
+  },
+  "t_3_116": {
+   "type": "string",
+   "default": "3,116"
+  },
+  "t_41k": {
+   "type": "string",
+   "default": "41K"
+  },
+  "t_12k": {
+   "type": "string",
+   "default": "12K"
+  },
+  "t_bramblecoffee": {
+   "type": "string",
+   "default": "@bramblecoffee"
+  },
+  "t_our_seasonal_blend_poured_slow_link": {
+   "type": "string",
+   "default": "Our seasonal blend, poured slow ☕ Link in bio"
+  },
+  "t_1_8m_views": {
+   "type": "string",
+   "default": "▶ 1.8M views"
+  },
+  "t_instagram_bramble_coffee": {
+   "type": "string",
+   "default": "Instagram · Bramble Coffee"
+  },
+  "t_41": {
+   "type": "string",
+   "default": "41"
+  },
+  "t_orders_from_one_reel": {
+   "type": "string",
+   "default": "orders from one Reel"
+  },
+  "t_following": {
+   "type": "string",
+   "default": "Following"
+  },
+  "t_for_you": {
+   "type": "string",
+   "default": "For you"
+  },
+  "t_1_1m": {
+   "type": "string",
+   "default": "1.1M"
+  },
+  "t_8_204": {
+   "type": "string",
+   "default": "8,204"
+  },
+  "t_96k": {
+   "type": "string",
+   "default": "96K"
+  },
+  "t_halcyonskin": {
+   "type": "string",
+   "default": "@halcyonskin"
+  },
+  "t_the_10_second_lash_routine_everyone": {
+   "type": "string",
+   "default": "The 10-second lash routine everyone asked for 🖤 #mascara"
+  },
+  "t_4_2m_views": {
+   "type": "string",
+   "default": "▶ 4.2M views"
+  },
+  "t_tiktok_halcyon_skin": {
+   "type": "string",
+   "default": "TikTok · Halcyon Skin"
+  },
+  "t_212k": {
+   "type": "string",
+   "default": "212K"
+  },
+  "t_212": {
+   "type": "string",
+   "default": "212"
+  },
+  "t_k": {
+   "type": "string",
+   "default": "K"
+  },
+  "t_followers_in_6_months": {
+   "type": "string",
+   "default": "followers in 6 months"
+  },
+  "t_video": {
+   "type": "string",
+   "default": "Video"
+  },
+  "t_18k": {
+   "type": "string",
+   "default": "18K"
+  },
+  "t_1_204": {
+   "type": "string",
+   "default": "1,204"
+  },
+  "t_6_2k": {
+   "type": "string",
+   "default": "6.2K"
+  },
+  "t_3_4k": {
+   "type": "string",
+   "default": "3.4K"
+  },
+  "t_juniperandco": {
+   "type": "string",
+   "default": "@juniperandco"
+  },
+  "t_three_things_i_d_tell_my": {
+   "type": "string",
+   "default": "Three things I'd tell my first-year founder self 💼"
+  },
+  "t_640k_views": {
+   "type": "string",
+   "default": "▶ 640K views"
+  },
+  "t_linkedin_juniper_co": {
+   "type": "string",
+   "default": "LinkedIn · Juniper & Co"
+  },
+  "t_180k": {
+   "type": "string",
+   "default": "$180K"
+  },
+  "t_180": {
+   "type": "string",
+   "default": "180"
+  },
+  "t_pipeline_from_dms": {
+   "type": "string",
+   "default": "pipeline from DMs"
+  },
+  "img_97e6008efb1155b7d5e2": {
+   "type": "string",
+   "default": "/assets/taffy-results/97e6008efb1155b7d5e2.jpg"
+  },
+  "img_9806a5f896a94f2c1754": {
+   "type": "string",
+   "default": "/assets/taffy-results/9806a5f896a94f2c1754.webp"
+  },
+  "img_8523c126f380b5280fc1": {
+   "type": "string",
+   "default": "/assets/taffy-results/8523c126f380b5280fc1.png"
+  },
+  "img_51e869f3a3721824632b": {
+   "type": "string",
+   "default": "/assets/taffy-results/51e869f3a3721824632b.webp"
+  },
+  "img_19f67f8afa6d31736720": {
+   "type": "string",
+   "default": "/assets/taffy-results/19f67f8afa6d31736720.jpg"
+  },
+  "img_b8dc94fa7a5cfb392127": {
+   "type": "string",
+   "default": "/assets/taffy-results/b8dc94fa7a5cfb392127.webp"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
 }

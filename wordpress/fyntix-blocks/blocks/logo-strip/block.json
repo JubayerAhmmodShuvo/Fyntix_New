@@ -1,26 +1,89 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "fyntix/logo-strip",
-  "title": "Logo Strip",
-  "category": "fyntix",
-  "icon": "images-alt2",
-  "description": "Display client or partner logos in a horizontal strip",
-  "keywords": ["logos", "clients", "partners"],
-  "textdomain": "fyntix-blocks",
-  "attributes": {
-    "title": {
-      "type": "string",
-      "default": "Trusted by ambitious global teams"
-    },
-    "logos": {
-      "type": "array",
-      "default": []
-    }
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/logo-strip",
+ "title": "Fyntix: Client logos",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Client logos\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_trusted": {
+   "type": "string",
+   "default": "Trusted"
   },
-  "supports": {
-    "align": ["full", "wide"],
-    "anchor": true
+  "t_by": {
+   "type": "string",
+   "default": "by"
   },
-  "render": "file:./render.php"
+  "t_ambitious": {
+   "type": "string",
+   "default": "ambitious"
+  },
+  "t_global": {
+   "type": "string",
+   "default": "global"
+  },
+  "t_teams": {
+   "type": "string",
+   "default": "teams"
+  },
+  "t_to": {
+   "type": "string",
+   "default": "to"
+  },
+  "t_build": {
+   "type": "string",
+   "default": "build"
+  },
+  "t_what_s": {
+   "type": "string",
+   "default": "what's"
+  },
+  "t_next": {
+   "type": "string",
+   "default": "next."
+  },
+  "img_fanshawe_driving_school": {
+   "type": "string",
+   "default": "/content-media/clients/fyntix/fanshawe-driving-school.webp"
+  },
+  "img_possible": {
+   "type": "string",
+   "default": "/content-media/clients/fyntix/possible.png"
+  },
+  "img_the_family_plumber": {
+   "type": "string",
+   "default": "/content-media/clients/fyntix/the-family-plumber.svg"
+  },
+  "img_morcos_law_group": {
+   "type": "string",
+   "default": "/content-media/clients/fyntix/morcos-law-group.png"
+  },
+  "img_total_restoration": {
+   "type": "string",
+   "default": "/content-media/clients/fyntix/total-restoration.svg"
+  },
+  "img_smartrent_logo": {
+   "type": "string",
+   "default": "/content-media/work/smartrent/smartrent-logo.svg"
+  },
+  "img_survey_works": {
+   "type": "string",
+   "default": "/content-media/clients/fyntix/survey-works.png"
+  },
+  "img_client_logo": {
+   "type": "string",
+   "default": "/content-media/clients/fyntix/client-logo.svg"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
 }

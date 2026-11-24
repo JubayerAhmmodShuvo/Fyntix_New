@@ -1,0 +1,117 @@
+{
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/site-footer",
+ "title": "Fyntix: Site footer",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Site footer\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_our_partners": {
+   "type": "string",
+   "default": "Our partners"
+  },
+  "t_pages": {
+   "type": "string",
+   "default": "Pages"
+  },
+  "t_home": {
+   "type": "string",
+   "default": "Home"
+  },
+  "t_work": {
+   "type": "string",
+   "default": "Work"
+  },
+  "t_services": {
+   "type": "string",
+   "default": "Services"
+  },
+  "t_search_ai_visibility": {
+   "type": "string",
+   "default": "Search & AI Visibility"
+  },
+  "t_paid_media_content": {
+   "type": "string",
+   "default": "Paid Media & Content"
+  },
+  "t_inside_fyntix": {
+   "type": "string",
+   "default": "Inside Fyntix"
+  },
+  "t_about": {
+   "type": "string",
+   "default": "About"
+  },
+  "t_blogs": {
+   "type": "string",
+   "default": "Blogs"
+  },
+  "t_careers": {
+   "type": "string",
+   "default": "Careers"
+  },
+  "t_legal": {
+   "type": "string",
+   "default": "Legal"
+  },
+  "t_privacy": {
+   "type": "string",
+   "default": "Privacy"
+  },
+  "t_t_c": {
+   "type": "string",
+   "default": "T&C"
+  },
+  "t_cookie_settings": {
+   "type": "string",
+   "default": "Cookie settings"
+  },
+  "t_248_coronation_dr": {
+   "type": "string",
+   "default": "248 Coronation Dr,"
+  },
+  "t_scarborough_on_m1e_2j4": {
+   "type": "string",
+   "default": "Scarborough, ON M1E 2J4,"
+  },
+  "t_canada": {
+   "type": "string",
+   "default": "Canada"
+  },
+  "t_2026_fyntix": {
+   "type": "string",
+   "default": "© 2026 Fyntix™"
+  },
+  "img_anthropic_c5htg7hv": {
+   "type": "string",
+   "default": "/_nuxt/anthropic.C5HtG7Hv.svg"
+  },
+  "img_google_cloud_partner_lra7eizk": {
+   "type": "string",
+   "default": "/_nuxt/google-cloud-partner.lrA7eizK.svg"
+  },
+  "img_vercel_d8ewmdaf": {
+   "type": "string",
+   "default": "/_nuxt/vercel.D8eWmdaF.svg"
+  },
+  "img_webflow_certified_partner_d7obu9_o": {
+   "type": "string",
+   "default": "/_nuxt/webflow-certified-partner.D7oBu9_o.svg"
+  },
+  "img_clutch_fyntix_profile_canada_2026": {
+   "type": "string",
+   "default": "/brand-assets/clutch-fyntix-profile-canada-2026.svg"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
+}

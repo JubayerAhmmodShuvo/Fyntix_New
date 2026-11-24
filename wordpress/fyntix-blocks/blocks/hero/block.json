@@ -1,44 +1,57 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "fyntix/hero",
-  "title": "Fyntix Hero",
-  "category": "fyntix",
-  "icon": "cover-image",
-  "description": "Hero section with title, subtitle and CTA",
-  "keywords": ["hero", "header", "banner"],
-  "textdomain": "fyntix-blocks",
-  "attributes": {
-    "title": {
-      "type": "string",
-      "default": "Business growth that gets you seen"
-    },
-    "subtitle": {
-      "type": "string",
-      "default": "Fyntix is a business growth agency. We make sure your customers find you everywhere, from Google Search to ChatGPT."
-    },
-    "ctaText": {
-      "type": "string",
-      "default": "Get started"
-    },
-    "ctaUrl": {
-      "type": "string",
-      "default": "/contact"
-    },
-    "backgroundColor": {
-      "type": "string",
-      "default": "chalk"
-    }
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/hero",
+ "title": "Fyntix: Hero",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Hero\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_business": {
+   "type": "string",
+   "default": "Business"
   },
-  "supports": {
-    "align": ["full"],
-    "anchor": true,
-    "spacing": {
-      "padding": true,
-      "margin": true
-    }
+  "t_growth": {
+   "type": "string",
+   "default": "growth"
   },
-  "editorScript": "file:./index.js",
-  "viewScript": "file:../../build/blocks/hero/view.js",
-  "render": "file:./render.php"
+  "t_that": {
+   "type": "string",
+   "default": "that"
+  },
+  "t_gets": {
+   "type": "string",
+   "default": "gets"
+  },
+  "t_you": {
+   "type": "string",
+   "default": "you"
+  },
+  "t_seen": {
+   "type": "string",
+   "default": "seen"
+  },
+  "t_fyntix_is_a_business_growth_agency": {
+   "type": "string",
+   "default": "Fyntix is a business growth agency. We make sure your customers find you everywhere, from Google Search to ChatGPT."
+  },
+  "t_contact": {
+   "type": "string",
+   "default": "Contact"
+  },
+  "t_our_work": {
+   "type": "string",
+   "default": "Our work"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
 }

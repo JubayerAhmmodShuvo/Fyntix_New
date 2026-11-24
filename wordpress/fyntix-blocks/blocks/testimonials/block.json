@@ -1,33 +1,137 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "fyntix/testimonials",
-  "title": "Testimonials",
-  "category": "fyntix",
-  "icon": "format-quote",
-  "description": "Display client testimonials and stories",
-  "keywords": ["testimonials", "quotes", "reviews", "stories"],
-  "textdomain": "fyntix-blocks",
-  "attributes": {
-    "title": {
-      "type": "string",
-      "default": "Stories from client partnerships"
-    },
-    "testimonials": {
-      "type": "array",
-      "default": [
-        {
-          "quote": "I would recommend Fyntix to anyone who's got ambitious plans to accelerate their roadmap.",
-          "author": "Julie Jeancolas",
-          "role": "Global Head of Product",
-          "company": "Tesco"
-        }
-      ]
-    }
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/testimonials",
+ "title": "Fyntix: Stories (testimonials)",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"Stories (testimonials)\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_stories": {
+   "type": "string",
+   "default": "Stories."
   },
-  "supports": {
-    "align": ["full", "wide"],
-    "anchor": true
+  "t_results_from": {
+   "type": "string",
+   "default": "Results from"
   },
-  "render": "file:./render.php"
+  "t_real": {
+   "type": "string",
+   "default": "real"
+  },
+  "t_client_partnerships": {
+   "type": "string",
+   "default": "client partnerships."
+  },
+  "t_i": {
+   "type": "string",
+   "default": "I"
+  },
+  "t_would": {
+   "type": "string",
+   "default": "would"
+  },
+  "t_recommend": {
+   "type": "string",
+   "default": "recommend"
+  },
+  "t_fyntix": {
+   "type": "string",
+   "default": "Fyntix"
+  },
+  "t_to": {
+   "type": "string",
+   "default": "to"
+  },
+  "t_anyone": {
+   "type": "string",
+   "default": "anyone"
+  },
+  "t_who_s": {
+   "type": "string",
+   "default": "who's"
+  },
+  "t_got": {
+   "type": "string",
+   "default": "got"
+  },
+  "t_ambitious": {
+   "type": "string",
+   "default": "ambitious"
+  },
+  "t_plans": {
+   "type": "string",
+   "default": "plans"
+  },
+  "t_accelerate": {
+   "type": "string",
+   "default": "accelerate"
+  },
+  "t_their": {
+   "type": "string",
+   "default": "their"
+  },
+  "t_roadmap": {
+   "type": "string",
+   "default": "roadmap,"
+  },
+  "t_or": {
+   "type": "string",
+   "default": "or"
+  },
+  "t_is": {
+   "type": "string",
+   "default": "is"
+  },
+  "t_looking": {
+   "type": "string",
+   "default": "looking"
+  },
+  "t_build": {
+   "type": "string",
+   "default": "build"
+  },
+  "t_an": {
+   "type": "string",
+   "default": "an"
+  },
+  "t_ai_powered": {
+   "type": "string",
+   "default": "AI-powered"
+  },
+  "t_product": {
+   "type": "string",
+   "default": "product"
+  },
+  "t_from": {
+   "type": "string",
+   "default": "from"
+  },
+  "t_scratch": {
+   "type": "string",
+   "default": "scratch."
+  },
+  "t_julie_jeancolas": {
+   "type": "string",
+   "default": "Julie Jeancolas"
+  },
+  "t_global_head_of_product_tesco": {
+   "type": "string",
+   "default": "Global Head of Product, Tesco"
+  },
+  "img_tesco_logo_gen": {
+   "type": "string",
+   "default": "/content-media/clients/tesco-logo.gen.webp"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
 }

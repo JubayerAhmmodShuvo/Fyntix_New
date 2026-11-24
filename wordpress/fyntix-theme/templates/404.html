@@ -1,23 +1,6 @@
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-
-<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"padding":{"top":"8rem","bottom":"8rem"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group alignfull" style="padding-top:8rem;padding-bottom:8rem">
-	<!-- wp:heading {"textAlign":"center","level":1,"style":{"typography":{"fontSize":"7xl"}}} -->
-	<h1 class="wp-block-heading has-text-align-center" style="font-size:4.5rem">Page not found</h1>
-	<!-- /wp:heading -->
-	
-	<!-- wp:paragraph {"align":"center","style":{"spacing":{"margin":{"top":"1.5rem"}}},"fontSize":"xl"} -->
-	<p class="has-text-align-center has-xl-font-size" style="margin-top:1.5rem">The page you're looking for doesn't exist.</p>
-	<!-- /wp:paragraph -->
-	
-	<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"2rem"}}}} -->
-	<div class="wp-block-buttons" style="margin-top:2rem">
-		<!-- wp:button -->
-		<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/">Back to home</a></div>
-		<!-- /wp:button -->
-	</div>
-	<!-- /wp:buttons -->
-</main>
-<!-- /wp:group -->
-
-<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
+<!-- wp:fyntix/app {"navPath":"/404","scenePath":"/404","shell":"home"} -->
+<!-- wp:html -->
+<section class="px-gutter max-md:px-gutter-mobile flex min-h-screen flex-col items-center justify-center gap-6 pointer-events-auto"><h1 class="text-7xl">Page not found</h1><a href="/" class="underline">Back to home</a></section>
+<!-- /wp:html -->
+<!-- wp:fyntix/site-footer /-->
+<!-- /wp:fyntix/app -->

@@ -1,0 +1,37 @@
+{
+ "blog-cover--strategy": {
+  "topic": "Growth strategy",
+  "svg": "<svg viewBox=\"0 0 600 320\" focusable=\"false\"><path d=\"M50 210H170V100H310V155H510\"/><circle cx=\"50\" cy=\"210\" r=\"16\"/><circle cx=\"170\" cy=\"100\" r=\"16\"/><circle cx=\"310\" cy=\"155\" r=\"16\"/><circle cx=\"510\" cy=\"155\" r=\"16\"/></svg>",
+  "word": "Connect the dots."
+ },
+ "blog-cover--ai": {
+  "topic": "AI search visibility",
+  "svg": "<svg viewBox=\"0 0 600 320\" focusable=\"false\"><rect x=\"75\" y=\"55\" width=\"350\" height=\"180\" rx=\"35\"/><path d=\"M130 110H350M130 150H310M130 190H265M340 235L390 280V235\"/></svg>",
+  "word": "Answer clearly."
+ },
+ "blog-cover--ads": {
+  "topic": "Google Ads",
+  "svg": "<svg viewBox=\"0 0 600 320\" focusable=\"false\"><circle cx=\"300\" cy=\"160\" r=\"120\"/><circle cx=\"300\" cy=\"160\" r=\"75\"/><circle cx=\"300\" cy=\"160\" r=\"27\"/><path d=\"M50 160H120M480 160H550\"/></svg>",
+  "word": "Reach intent."
+ },
+ "blog-cover--social": {
+  "topic": "Meta & TikTok Ads",
+  "svg": "<svg viewBox=\"0 0 600 320\" focusable=\"false\"><rect x=\"95\" y=\"55\" width=\"150\" height=\"220\" rx=\"30\" transform=\"rotate(-10 170 165)\"/><rect x=\"285\" y=\"35\" width=\"150\" height=\"220\" rx=\"30\" transform=\"rotate(9 360 145)\"/><circle cx=\"170\" cy=\"140\" r=\"37\"/><path d=\"M320 115H390M320 150H375M145 205H195\"/></svg>",
+  "word": "Make it relevant."
+ },
+ "blog-cover--content": {
+  "topic": "Content strategy",
+  "svg": "<svg viewBox=\"0 0 600 320\" focusable=\"false\"><rect x=\"125\" y=\"35\" width=\"300\" height=\"245\" rx=\"28\"/><path d=\"M185 100H350M185 145H365M185 190H315M185 235H275\"/></svg>",
+  "word": "Make it useful."
+ },
+ "blog-cover--measurement": {
+  "topic": "Measurement",
+  "svg": "<svg viewBox=\"0 0 600 320\" focusable=\"false\"><path d=\"M65 260H520M95 260V165H165V260M240 260V110H310V260M385 260V60H455V260\"/><path d=\"M100 100L250 55L430 20\"/></svg>",
+  "word": "Know what changed."
+ },
+ "blog-cover--seo": {
+  "topic": "SEO",
+  "svg": "<svg viewBox=\"0 0 600 320\" focusable=\"false\"><rect x=\"75\" y=\"176\" width=\"80\" height=\"90\" rx=\"14\"/><rect x=\"190\" y=\"120\" width=\"80\" height=\"146\" rx=\"14\"/><rect x=\"305\" y=\"60\" width=\"80\" height=\"206\" rx=\"14\"/><path d=\"M65 284H500\"/></svg>",
+  "word": "Be found."
+ }
+}

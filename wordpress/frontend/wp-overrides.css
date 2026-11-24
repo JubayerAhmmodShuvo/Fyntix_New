@@ -1,0 +1,5 @@
+/* WordPress-only adjustments. Keep minimal: neutralise core WP wrappers so the
+   original markup renders exactly as on the React site. */
+.wp-site-blocks { padding: 0 !important; margin: 0 !important; }
+.wp-site-blocks > * + * { margin-block-start: 0 !important; }
+.skip-link.screen-reader-text { position: absolute !important; clip: rect(1px,1px,1px,1px); width: 1px; height: 1px; overflow: hidden; }

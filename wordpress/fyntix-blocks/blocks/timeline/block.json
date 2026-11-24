@@ -1,47 +1,193 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "fyntix/timeline",
-  "title": "Timeline (90-Day)",
-  "category": "fyntix",
-  "icon": "calendar-alt",
-  "description": "Display a 90-day timeline of milestones",
-  "keywords": ["timeline", "process", "steps", "milestones"],
-  "textdomain": "fyntix-blocks",
-  "attributes": {
-    "title": {
-      "type": "string",
-      "default": "From first call to real leads in 90 days"
-    },
-    "milestones": {
-      "type": "array",
-      "default": [
-        {
-          "days": "Days 1–7",
-          "title": "Growth audit",
-          "description": "We audit your SEO, AI visibility, ads and competitors to set clear growth priorities."
-        },
-        {
-          "days": "Days 8–30",
-          "title": "Growth baseline",
-          "description": "Set up tracking, establish baselines and create your first content brief."
-        },
-        {
-          "days": "Days 31–60",
-          "title": "Launch & optimize",
-          "description": "Launch campaigns, publish content and start optimizing based on data."
-        },
-        {
-          "days": "Days 61–90",
-          "title": "Scale & refine",
-          "description": "Scale what works, refine what doesn't, and prepare for sustainable growth."
-        }
-      ]
-    }
+ "$schema": "https://schemas.wp.org/trunk/block.json",
+ "apiVersion": 3,
+ "name": "fyntix/timeline",
+ "title": "Fyntix: 90-day process",
+ "category": "fyntix",
+ "icon": "layout",
+ "description": "Original Fyntix \"90-day process\" section, server-rendered with editable copy.",
+ "textdomain": "fyntix-blocks",
+ "attributes": {
+  "t_from_first_call_to": {
+   "type": "string",
+   "default": "From first call to"
   },
-  "supports": {
-    "align": ["full", "wide"],
-    "anchor": true
+  "t_real_leads": {
+   "type": "string",
+   "default": "real leads"
   },
-  "render": "file:./render.php"
+  "t_in_90_days": {
+   "type": "string",
+   "default": "in 90 days"
+  },
+  "t_four_steps_connecting_search_ai_visibili": {
+   "type": "string",
+   "default": "Four steps connecting search, AI visibility and paid ads to measurable business growth."
+  },
+  "t_book_a_free_strategy_call": {
+   "type": "string",
+   "default": "Book a free strategy call"
+  },
+  "t_01": {
+   "type": "string",
+   "default": "01"
+  },
+  "t_days_1_7": {
+   "type": "string",
+   "default": "Days 1–7"
+  },
+  "t_growth_audit": {
+   "type": "string",
+   "default": "Growth audit"
+  },
+  "t_we_audit_your_seo_ai_visibility": {
+   "type": "string",
+   "default": "We audit your SEO, AI visibility, ads and competitors to set clear growth priorities."
+  },
+  "t_growth_baseline": {
+   "type": "string",
+   "default": "Growth baseline"
+  },
+  "t_02": {
+   "type": "string",
+   "default": "02"
+  },
+  "t_days_8_30": {
+   "type": "string",
+   "default": "Days 8–30"
+  },
+  "t_ads_leads": {
+   "type": "string",
+   "default": "Ads & leads"
+  },
+  "t_we_launch_google_meta_and_tiktok": {
+   "type": "string",
+   "default": "We launch Google, Meta and TikTok ads, with conversion tracking from click to enquiry."
+  },
+  "t_qualified_leads": {
+   "type": "string",
+   "default": "Qualified leads"
+  },
+  "t_03": {
+   "type": "string",
+   "default": "03"
+  },
+  "t_days_31_60": {
+   "type": "string",
+   "default": "Days 31–60"
+  },
+  "t_search_ai": {
+   "type": "string",
+   "default": "Search & AI"
+  },
+  "t_we_connect_seo_geo_aeo_and": {
+   "type": "string",
+   "default": "We connect SEO, GEO, AEO and AIO so customers find you on Google and ChatGPT."
+  },
+  "t_search_visibility": {
+   "type": "string",
+   "default": "Search visibility"
+  },
+  "t_clicks_leads_and_sales": {
+   "type": "string",
+   "default": "Clicks, leads and sales"
+  },
+  "t_04": {
+   "type": "string",
+   "default": "04"
+  },
+  "t_days_61_90": {
+   "type": "string",
+   "default": "Days 61–90"
+  },
+  "t_track_scale": {
+   "type": "string",
+   "default": "Track & scale"
+  },
+  "t_we_measure_visibility_leads_and_sales": {
+   "type": "string",
+   "default": "We measure visibility, leads and sales, then improve targeting, content and spend around what works."
+  },
+  "t_measured_growth": {
+   "type": "string",
+   "default": "Measured growth"
+  },
+  "t_roi": {
+   "type": "string",
+   "default": "ROI"
+  },
+  "t_your_business": {
+   "type": "string",
+   "default": "Your business"
+  },
+  "t_search_ads_ai": {
+   "type": "string",
+   "default": "Search · Ads · AI"
+  },
+  "t_plan": {
+   "type": "string",
+   "default": "● Plan"
+  },
+  "t_one_strategy_every_growth_channel": {
+   "type": "string",
+   "default": "One strategy. Every growth channel."
+  },
+  "t_your_growth_plan_week_by_week": {
+   "type": "string",
+   "default": "Your growth plan, week by week"
+  },
+  "t_our_week": {
+   "type": "string",
+   "default": "Our week:"
+  },
+  "t_mon": {
+   "type": "string",
+   "default": "Mon"
+  },
+  "t_review": {
+   "type": "string",
+   "default": "review"
+  },
+  "t_wed": {
+   "type": "string",
+   "default": "Wed"
+  },
+  "t_optimise": {
+   "type": "string",
+   "default": "optimise"
+  },
+  "t_fri": {
+   "type": "string",
+   "default": "Fri"
+  },
+  "t_report": {
+   "type": "string",
+   "default": "report"
+  },
+  "t_daily": {
+   "type": "string",
+   "default": "Daily"
+  },
+  "t_track_learn": {
+   "type": "string",
+   "default": "track & learn"
+  },
+  "img_f44fb0f3ff881c707f5d": {
+   "type": "string",
+   "default": "/images/taffy-process/f44fb0f3ff881c707f5d.webp"
+  },
+  "img_7826f12d58e3dcf9a1b1": {
+   "type": "string",
+   "default": "/images/taffy-process/7826f12d58e3dcf9a1b1.png"
+  }
+ },
+ "supports": {
+  "html": false,
+  "className": false,
+  "customClassName": false,
+  "reusable": false
+ },
+ "editorScript": "fyntix-blocks-editor",
+ "editorStyle": "fyntix-app-editor",
+ "render": "file:./render.php"
 }

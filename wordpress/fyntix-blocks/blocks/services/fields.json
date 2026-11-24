@@ -1,0 +1,22 @@
+{
+ "texts": {
+  "t_services": "Services.",
+  "t_we_turn_search_ads": "We turn search, ads",
+  "t_and_content_into": "and content into",
+  "t_business_growth": "business growth.",
+  "t_one_growth_strategy_for_how_customers": "One growth strategy for how customers find you, trust you and choose you.",
+  "t_search_ai_visibility": "Search & AI Visibility",
+  "t_get_found_in_search_and_ai": "Get found in search and AI answers.",
+  "t_connect_seo_geo_aeo_and_aio": "Connect SEO, GEO, AEO and AIO in one search strategy. Build visibility across Google Search, ChatGPT and the places your customers look for answers.",
+  "t_technical_seo_useful_content_and_clear": "Technical SEO, useful content and clear signals about what your business does.",
+  "t_view_more": "View more",
+  "t_paid_media_content": "Paid Media & Content",
+  "t_turn_attention_into_enquiries_and_sales": "Turn attention into enquiries and sales.",
+  "t_bring_google_ads_meta_ads_and": "Bring Google Ads, Meta Ads and TikTok Ads together with articles, blogs and social content. Plan the message, the content flow and the next step for every audience.",
+  "t_campaign_strategy_content_creation_and_c": "Campaign strategy, content creation and conversion tracking, built around one growth plan."
+ },
+ "images": {
+  "img_search_icon": "/service-assets/search-icon.svg",
+  "img_paid_content_icon": "/service-assets/paid-content-icon.svg"
+ }
+}

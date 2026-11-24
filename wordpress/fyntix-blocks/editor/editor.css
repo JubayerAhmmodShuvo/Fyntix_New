@@ -1,0 +1,4 @@
+/* Editor-only: show content that the front end reveals with JS animations. */
+.fyntix-editor-preview { position: relative; }
+.fyntix-editor-preview .hero-intro-reveal, .fyntix-editor-preview [data-reveal], .fyntix-editor-preview [class*="reveal"] { opacity: 1 !important; filter: none !important; transform: none !important; }
+.fyntix-editor-preview section { pointer-events: auto; }
