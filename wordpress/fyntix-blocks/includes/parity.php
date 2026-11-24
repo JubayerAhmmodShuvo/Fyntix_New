@@ -245,7 +245,12 @@ add_action( 'template_redirect', function () {
 			wp_redirect( fyntix_media_url() . '/' . $rel, 302 ); // media not imported yet
 			exit;
 		}
-		return; // normal 404
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+		add_filter( 'redirect_canonical', '__return_false' );
+		return; // the theme's 404 page
 	}
 	$types = array( 'svg' => 'image/svg+xml', 'webp' => 'image/webp', 'avif' => 'image/avif', 'woff2' => 'font/woff2', 'woff' => 'font/woff', 'json' => 'application/json', 'mp4' => 'video/mp4', 'webm' => 'video/webm', 'zip' => 'application/zip', 'pdf' => 'application/pdf' );
 	$ext   = strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
