@@ -111,7 +111,7 @@ add_action( 'wp_head', function () {
 	);
 	foreach ( $fields as $f ) {
 		if ( '' !== $f[2] ) {
-			printf( '<meta %s="%s" content="%s">' . "\n", $f[0], esc_attr( $f[1] ), esc_attr( $f[2] ) ); // phpcs:ignore
+			printf( '<meta %s="%s" content="%s">' . "\n", $f[0], esc_attr( $f[1] ), htmlspecialchars( (string) $f[2], ENT_COMPAT, 'UTF-8', false ) ); // phpcs:ignore
 		}
 	}
 	if ( $m['url'] && $m['found'] ) {
