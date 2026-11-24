@@ -23,6 +23,7 @@ define( 'FYNTIX_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 require_once FYNTIX_BLOCKS_PATH . 'includes/render.php';
 require_once FYNTIX_BLOCKS_PATH . 'includes/blog.php';
 require_once FYNTIX_BLOCKS_PATH . 'includes/auto-setup.php';
+require_once FYNTIX_BLOCKS_PATH . 'includes/seo.php';
 
 /** Public asset base (mirrors the React site's /public folder). */
 function fyntix_public_url() {
@@ -94,6 +95,11 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 }, 100 );
 
+// Original site shows native emoji; WordPress would swap them for images.
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+
 add_action( 'wp_head', function () {
 	$pub = fyntix_public_url();
 	printf( "<script>window.__FYNTIX_PUBLIC__=%s;</script>\n", wp_json_encode( $pub ) );
@@ -104,6 +110,20 @@ add_action( 'wp_head', function () {
 	printf( '<link rel="preload" as="image" href="%s">' . "\n", esc_url( $pub . '/brand-assets/logos/wordmark/fyntix-navbar.png' ) );
 	printf( '<link rel="icon" href="%s" type="image/png" sizes="32x32">' . "\n", esc_url( $pub . '/brand-assets/fyntix-y-transparent-32.png' ) );
 }, 1 );
+
+/**
+ * Editor canvas (iframe) only: original CSS for the server-side previews. Injected
+ * into the iframe's resolved assets so it never restyles the editor UI itself.
+ */
+add_filter( 'block_editor_settings_all', function ( $settings ) {
+	if ( isset( $settings['__unstableResolvedAssets']['styles'] ) ) {
+		foreach ( array( 'assets/app/fyntix-app.css', 'editor/editor.css' ) as $css ) {
+			$settings['__unstableResolvedAssets']['styles'] .= sprintf( '<link rel="stylesheet" href="%s" media="all" />', esc_url( FYNTIX_BLOCKS_URL . $css . '?ver=' . fyntix_asset_version( $css ) ) );
+		}
+		$settings['__unstableResolvedAssets']['styles'] .= '<script>window.__FYNTIX_PUBLIC__=' . wp_json_encode( fyntix_public_url() ) . ';</script>';
+	}
+	return $settings;
+} );
 
 /** Editor: generic inspector for every section block (edit copy + images). */
 add_action( 'enqueue_block_editor_assets', function () {

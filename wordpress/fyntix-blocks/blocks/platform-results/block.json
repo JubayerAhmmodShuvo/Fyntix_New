@@ -196,6 +196,5 @@
   "reusable": false
  },
  "editorScript": "fyntix-blocks-editor",
- "editorStyle": "fyntix-app-editor",
  "render": "file:./render.php"
 }

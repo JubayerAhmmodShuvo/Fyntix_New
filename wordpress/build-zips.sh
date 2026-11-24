@@ -1,26 +1,10 @@
 #!/bin/bash
-
-# Build script for Fyntix WordPress theme and blocks
-
-echo "Building Fyntix WordPress packages..."
-
-# Create release directory if it doesn't exist
+# Rebuild the plugin assets from the original site source, then package both zips.
+#   cd wordpress && ./build-zips.sh     (needs `npm ci` in the repo root first)
+set -e
+cd "$(dirname "$0")"
+node frontend/build.mjs > /dev/null 2>&1
 mkdir -p release
-
-# Build theme ZIP
-echo "Building fyntix-theme.zip..."
-cd fyntix-theme
-zip -r ../release/fyntix-theme.zip . -x "*.DS_Store" -x "__MACOSX/*"
-cd ..
-
-# Build blocks plugin ZIP
-echo "Building fyntix-blocks.zip..."
-cd fyntix-blocks
-zip -r ../release/fyntix-blocks.zip . -x "*.DS_Store" -x "__MACOSX/*" -x "node_modules/*"
-cd ..
-
-echo "✓ Build complete! ZIP files are in the release/ folder"
-echo ""
-echo "Files created:"
+rm -f release/fyntix-theme.zip release/fyntix-blocks.zip
+python3 frontend/zip.py
 ls -lh release/*.zip
-

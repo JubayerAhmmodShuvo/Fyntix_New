@@ -96,11 +96,38 @@ function fyntix_render_app( $attributes, $content ) {
 	$out .= '<div class="replica-shell"><div class="scroll-top-blur-bar pointer-events-none fixed inset-x-0 z-20 h-8" data-v-211cc619="" aria-hidden="true"></div><div class="relative w-full pointer-events-none">';
 	$out .= sprintf( '<main id="main-content" class="%s">%s</main>', esc_attr( $main_class ), $content );
 	$out .= '</div></div>';
-	$out .= '<div id="fyntix-nav-root">' . fyntix_rewrite_assets( fyntix_chrome( $nav ) ) . '</div>';
-	$out .= '<div id="fyntix-overlay-root"></div>';
+	$out .= '<div id="fyntix-nav-root" style="display:contents">' . fyntix_rewrite_assets( fyntix_chrome( $nav ) ) . '</div>';
+	$out .= '<div id="fyntix-overlay-root" style="display:contents"></div>';
 	$out .= '</div>';
-	return $out;
+	return fyntix_protect_output( $out );
 }
+
+/**
+ * Block-template HTML is passed through wptexturize, convert_smilies and
+ * wp_filter_content_tags, which would alter the original markup (curly quotes,
+ * emoji images, sizes="auto"). On the front end we swap in a placeholder and put
+ * the exact markup back after the template has been filtered.
+ */
+function fyntix_protect_output( $html ) {
+	global $fyntix_protected;
+	if ( is_admin() || ( function_exists( 'wp_is_serving_rest_request' ) && wp_is_serving_rest_request() ) || ! did_action( 'template_redirect' ) ) {
+		return $html;
+	}
+	$fyntix_protected = is_array( $fyntix_protected ) ? $fyntix_protected : array();
+	$token            = '<!--fyntix-protected-' . count( $fyntix_protected ) . '-->';
+	$fyntix_protected[ $token ] = $html;
+	return $token;
+}
+
+add_action( 'template_redirect', function () {
+	if ( is_admin() || is_feed() || is_robots() || is_trackback() ) {
+		return;
+	}
+	ob_start( function ( $buffer ) {
+		global $fyntix_protected;
+		return $fyntix_protected ? strtr( $buffer, $fyntix_protected ) : $buffer;
+	} );
+}, 0 );
 
 /** fyntix/page-content: the current page's blocks without extra wrappers. */
 function fyntix_render_page_content() {
@@ -116,3 +143,18 @@ function fyntix_render_page_content() {
 	return $html;
 }
 
+
+add_filter( 'template_include', function ( $template ) {
+	$canvas = wp_normalize_path( ABSPATH . WPINC . '/template-canvas.php' );
+	if ( wp_normalize_path( $template ) === $canvas && 'fyntix' === wp_get_theme()->get( 'TextDomain' ) ) {
+		return FYNTIX_BLOCKS_PATH . 'includes/canvas.php';
+	}
+	return $template;
+}, 100 );
+
+// WordPress' skip link targets .wp-site-blocks children; the original has none.
+remove_action( 'wp_footer', 'the_block_template_skip_link' );
+add_action( 'wp_enqueue_scripts', function () {
+	wp_dequeue_script( 'wp-block-template-skip-link' );
+	wp_dequeue_style( 'wp-block-template-skip-link' );
+}, 100 );

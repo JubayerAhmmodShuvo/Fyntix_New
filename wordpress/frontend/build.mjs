@@ -37,7 +37,7 @@ await build({ configFile: false, root: here, logLevel: 'warn', plugins: [(await 
 const ssr = await import(pathToFileURL(path.join(ssrOut, 'ssr-nav.mjs')).href + '?t=' + Date.now());
 const chrome = path.join(plugin, 'chrome');
 fs.mkdirSync(chrome, { recursive: true });
-const strip = (h) => h.replace(/^<link[^>]*>/, '');
+const strip = (h) => h.replace(/^<link[^>]*>/, '').replace(/<img src="([^"]*)"([^>]*?)\/?>/g, '<img$2 src="$1"/>');
 fs.writeFileSync(path.join(chrome, 'nav-home-intro.html'), strip(ssr.render('/', true)));
 fs.writeFileSync(path.join(chrome, 'nav-home.html'), strip(ssr.render('/', false)));
 fs.writeFileSync(path.join(chrome, 'nav-feed.html'), strip(ssr.render('/feed', false)));
@@ -71,7 +71,7 @@ fs.mkdirSync(blocksDir, { recursive: true });
 const manifest = [];
 for (const [name, title, index] of blocks.home) {
   const sec = home.sections[index];
-  const attrs = Object.entries(sec.attributes).map(([k, v]) => v === '' ? ` ${k}=""` : ` ${k}="${v.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`).join('');
+  const attrs = Object.entries(sec.attributes).sort(([a], [b]) => (a === 'class' || a === 'style') - (b === 'class' || b === 'style')).map(([k, v]) => v === '' ? ` ${k}=""` : ` ${k}="${v.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`).join('');
   const html = `<${sec.tag}${attrs}>${sec.html}</${sec.tag}>`;
   collectAssets(html);
   // editable texts (leaf text nodes, outside svg)
@@ -99,7 +99,7 @@ for (const [name, title, index] of blocks.home) {
     $schema: 'https://schemas.wp.org/trunk/block.json', apiVersion: 3, name: `fyntix/${name}`, title: `Fyntix: ${title}`,
     category: 'fyntix', icon: 'layout', description: `Original Fyntix "${title}" section, server-rendered with editable copy.`, textdomain: 'fyntix-blocks',
     attributes, supports: { html: false, className: false, customClassName: false, reusable: false },
-    editorScript: 'fyntix-blocks-editor', editorStyle: 'fyntix-app-editor', render: 'file:./render.php',
+    editorScript: 'fyntix-blocks-editor', render: 'file:./render.php',
   }, null, 1));
   fs.writeFileSync(path.join(dir, 'render.php'), `<?php\n/** Server render: original markup with block attribute substitutions. */\nif ( ! defined( 'ABSPATH' ) ) { exit; }\necho fyntix_render_section( __DIR__, $attributes ); // phpcs:ignore\n`);
   manifest.push({ name, title, texts: Object.keys(texts).length, images: Object.keys(images).length });
@@ -112,6 +112,12 @@ for (const [name, title, index] of blocks.home) {
   const header = feed.match(/<header class="blog-index-header">[\s\S]*?<\/header>/)[0];
   fs.writeFileSync(path.join(chrome, 'blog-covers.json'), JSON.stringify(covers, null, 1));
   fs.writeFileSync(path.join(chrome, 'blog-header.html'), header);
+}
+// SEO metadata (same values as src/seo.ts uses)
+{
+  const routes = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/routes.json'), 'utf8'));
+  const site = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/site.json'), 'utf8'));
+  fs.writeFileSync(path.join(chrome, 'seo.json'), JSON.stringify({ home: routes['/'], feed: routes['/feed'], site }, null, 1));
 }
 // main classes for the shell
 fs.writeFileSync(path.join(chrome, 'page-classes.json'), JSON.stringify({ home: home.classes, feed: JSON.parse(fs.readFileSync(path.join(pub, 'page-data/feed.json'), 'utf8')).classes }));
