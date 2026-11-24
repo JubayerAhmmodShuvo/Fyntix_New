@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'FYNTIX_SETUP_VERSION', 3 );
-define( 'FYNTIX_REWRITE_VERSION', 4 );
+define( 'FYNTIX_REWRITE_VERSION', 5 );
 
 /** Homepage block markup: every section from the original home page, in order. */
 function fyntix_get_homepage_content() {
@@ -256,6 +256,7 @@ add_action( 'init', function () {
 		// Unknown paths: a page lookup that 404s (verbose page rules would send them to the front page).
 		add_rewrite_rule( '^(.+?)/?$', 'index.php?error=404', 'bottom' );
 		fyntix_parity_rewrites();
+		fyntix_asset_rewrites();
 		flush_rewrite_rules( false );
 	}
 }, 99 );

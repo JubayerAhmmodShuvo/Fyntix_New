@@ -76,7 +76,8 @@ Re-running auto-setup is not needed; existing pages keep their block attributes.
 | `/sitemap.xml` | The 75 indexable routes in the original order (archived routes and placeholder parents left out). New pages and posts are added at the end. `lastmod` is the original date until a page is edited. Core `wp-sitemap.xml` is off |
 | `/about` | 308 to `/about/` (Vercel `trailingSlash: true`) |
 | `/about/index.html` | 200, the same page (canonical stays `/about/`) |
-| Unknown URLs, `/favicon.ico`, author/date/category/tag archives, feeds | 404 |
+| Unknown URLs, `/blog/`, `/favicon.ico`, author/date/category/tag archives, feeds | 404 |
+| `/brand-assets/…`, `/content-media/…`, `/fonts/…`, `/images/…` and the other original asset folders | 200 with the same file (old image/asset URLs keep working) |
 | `?s=`, `?p=` and other query strings | Ignored for visitors, like the static original (editors keep previews) |
 
 Re-enable RSS feeds with `add_filter( 'fyntix_enable_feeds', '__return_true' );`.

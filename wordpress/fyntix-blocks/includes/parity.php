@@ -197,3 +197,63 @@ add_action( 'init', function () {
 		remove_action( 'wp_head', 'feed_links_extra', 3 );
 	}
 } );
+
+// /blog/ is a 404 on the original (the blog lives at /feed/).
+add_filter( 'request', function ( $vars ) {
+	$blog = (int) get_option( 'page_for_posts' );
+	if ( $blog && isset( $vars['pagename'] ) && ! isset( $_GET['pagename'] ) && $vars['pagename'] === get_post_field( 'post_name', $blog ) && 'feed' !== $vars['pagename'] ) { // phpcs:ignore
+		return array( 'error' => '404' );
+	}
+	return $vars;
+}, 20 );
+
+/*
+ * Root asset URLs of the original (/brand-assets/…, /content-media/…, /fonts/…) answer 200
+ * with the same file, so image search results and old links keep working after the move.
+ */
+function fyntix_asset_rewrites() {
+	$dirs = json_decode( (string) @file_get_contents( FYNTIX_BLOCKS_PATH . 'public/asset-dirs.json' ), true ); // phpcs:ignore
+	foreach ( (array) $dirs as $dir ) {
+		if ( 'assets' === $dir ) {
+			continue; // the original's own JS/CSS bundles
+		}
+		add_rewrite_rule( '^(' . preg_quote( $dir, '#' ) . '/.+)$', 'index.php?fyntix_file=asset&fyntix_asset=$matches[1]', 'top' );
+	}
+}
+add_action( 'init', 'fyntix_asset_rewrites', 1 );
+add_filter( 'query_vars', function ( $vars ) {
+	$vars[] = 'fyntix_asset';
+	return $vars;
+} );
+
+add_action( 'template_redirect', function () {
+	if ( 'asset' !== get_query_var( 'fyntix_file' ) ) {
+		return;
+	}
+	$rel  = ltrim( str_replace( array( '\\', "\0" ), '', (string) get_query_var( 'fyntix_asset' ) ), '/' );
+	$file = '';
+	if ( false === strpos( $rel, '..' ) ) {
+		foreach ( array( FYNTIX_BLOCKS_PATH . 'public/', trailingslashit( fyntix_media_local_dir()[0] ) ) as $base ) {
+			if ( is_file( $base . $rel ) ) {
+				$file = $base . $rel;
+				break;
+			}
+		}
+	}
+	if ( ! $file ) {
+		if ( in_array( strtok( $rel, '/' ), fyntix_media_dirs(), true ) && get_option( 'fyntix_media_complete' ) !== fyntix_media_signature() ) {
+			wp_redirect( fyntix_media_url() . '/' . $rel, 302 ); // media not imported yet
+			exit;
+		}
+		return; // normal 404
+	}
+	$types = array( 'svg' => 'image/svg+xml', 'webp' => 'image/webp', 'avif' => 'image/avif', 'woff2' => 'font/woff2', 'woff' => 'font/woff', 'json' => 'application/json', 'mp4' => 'video/mp4', 'webm' => 'video/webm', 'zip' => 'application/zip', 'pdf' => 'application/pdf' );
+	$ext   = strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
+	$type  = $types[ $ext ] ?? ( wp_check_filetype( $file )['type'] ?: 'application/octet-stream' );
+	status_header( 200 );
+	header( 'Content-Type: ' . $type );
+	header( 'Content-Length: ' . filesize( $file ) );
+	header( 'Cache-Control: public, max-age=31536000' );
+	readfile( $file ); // phpcs:ignore
+	exit;
+}, 0 );
