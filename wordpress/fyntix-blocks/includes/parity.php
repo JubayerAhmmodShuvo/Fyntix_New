@@ -142,3 +142,58 @@ add_filter( 'wp_redirect_status', function ( $status, $location ) {
 	$loc = strtok( $location, '?' );
 	return trailingslashit( $req ) === $loc && $req !== $loc ? 308 : $status;
 }, 10, 2 );
+
+/* ---------- Response codes for URLs WordPress adds but the original does not have ---------- */
+
+// /favicon.ico is a 404 on the original (icons are the PNG links in <head>).
+add_action( 'do_faviconico', function () {
+	status_header( 404 );
+	nocache_headers();
+	exit;
+}, 0 );
+
+/** Front-end visitors (not editors, not previews, not REST/admin). */
+function fyntix_is_public_request() {
+	return ! is_admin() && ! wp_doing_ajax() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! is_user_logged_in() && ! isset( $_GET['preview'] ); // phpcs:ignore
+}
+
+// The original is a static site: /about/index.html serves /about/, and query strings
+// (?s=, ?p=, ...) never change the page. Feeds do not exist (404) unless re-enabled
+// with add_filter( 'fyntix_enable_feeds', '__return_true' ).
+add_filter( 'do_parse_request', function ( $do ) {
+	if ( fyntix_is_public_request() && isset( $_SERVER['REQUEST_URI'] ) ) {
+		$uri  = (string) $_SERVER['REQUEST_URI']; // phpcs:ignore
+		$path = (string) strtok( $uri, '?' );
+		if ( preg_match( '#/index\.html$#', $path ) ) {
+			$GLOBALS['fyntix_index_html'] = true;
+			$_SERVER['REQUEST_URI']       = substr( $path, 0, -strlen( 'index.html' ) ) . substr( $uri, strlen( $path ) );
+		}
+	}
+	return $do;
+}, 0 );
+
+add_filter( 'request', function ( $vars ) {
+	if ( ! fyntix_is_public_request() ) {
+		return $vars;
+	}
+	foreach ( array( 's', 'p', 'page_id', 'cat', 'tag', 'author', 'author_name', 'm', 'year', 'monthnum', 'day', 'w', 'attachment_id', 'attachment', 'post_type', 'name', 'pagename', 'category_name', 'feed', 'paged', 'cpage', 'order', 'orderby', 'static', 'subpost', 'subpost_id', 'preview' ) as $k ) {
+		if ( isset( $_GET[ $k ] ) && isset( $vars[ $k ] ) ) { // phpcs:ignore
+			unset( $vars[ $k ] );
+		}
+	}
+	if ( isset( $vars['feed'] ) && ! apply_filters( 'fyntix_enable_feeds', false ) ) {
+		$vars = array( 'error' => '404' );
+	}
+	return $vars;
+} );
+
+add_filter( 'redirect_canonical', function ( $redirect ) {
+	return empty( $GLOBALS['fyntix_index_html'] ) ? $redirect : false;
+} );
+
+add_action( 'init', function () {
+	if ( ! apply_filters( 'fyntix_enable_feeds', false ) ) {
+		remove_action( 'wp_head', 'feed_links', 2 );
+		remove_action( 'wp_head', 'feed_links_extra', 3 );
+	}
+} );

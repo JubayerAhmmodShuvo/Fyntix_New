@@ -64,8 +64,25 @@ cd wordpress && ./build-zips.sh
 copies only the referenced `public/` assets, and `frontend/zip.py` writes both zips to `release/`.
 Re-running auto-setup is not needed; existing pages keep their block attributes.
 
+## Same as the original domain
+
+`includes/parity.php` makes the WordPress site answer like the Vercel original:
+
+| URL / detail | Behaviour |
+|---|---|
+| `<head>` | Same tags as the original `index.html`: `utf-8` charset, viewport, theme-color, 16/32 px icons, apple-touch-icon, `/site.webmanifest`, font preloads, then the SEO tags. WordPress extras (generator, RSD, REST/oEmbed links, feed links, shortlink, speculation rules, auto-sizes CSS) are removed and `<body>` has no classes |
+| `/site.webmanifest` | The original manifest, icon paths pointing at the plugin |
+| `/robots.txt` | The original file with this site's sitemap URL |
+| `/sitemap.xml` | The 75 indexable routes in the original order (archived routes and placeholder parents left out). New pages and posts are added at the end. `lastmod` is the original date until a page is edited. Core `wp-sitemap.xml` is off |
+| `/about` | 308 to `/about/` (Vercel `trailingSlash: true`) |
+| `/about/index.html` | 200, the same page (canonical stays `/about/`) |
+| Unknown URLs, `/favicon.ico`, author/date/category/tag archives, feeds | 404 |
+| `?s=`, `?p=` and other query strings | Ignored for visitors, like the static original (editors keep previews) |
+
+Re-enable RSS feeds with `add_filter( 'fyntix_enable_feeds', '__return_true' );`.
+
 ## Notes
 
-* Links inside sections (`/work`, `/services`, `/contact`, …) point at pages that exist on the React site.
-  Create WordPress pages with those slugs, or edit the links.
 * The testimonial videos load from Vimeo after cookie consent, the same as on the original site.
+* The contact forms really send (REST endpoint, saved as private Enquiries and e-mailed to the site admin). The original preview only shows "This preview cannot send your enquiry."
+* `/wp-admin` and `/wp-login.php` exist because this is WordPress; the original answers 403 there.
