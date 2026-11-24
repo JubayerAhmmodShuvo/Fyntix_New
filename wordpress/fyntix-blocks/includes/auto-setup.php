@@ -24,6 +24,12 @@ function fyntix_get_homepage_content() {
 	return implode( "\n\n", $out );
 }
 
+/** Owner for created content: the first administrator (setup can run before anyone is logged in). */
+function fyntix_setup_author() {
+	$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'fields' => 'ID' ) );
+	return $admins ? (int) $admins[0] : 0;
+}
+
 function fyntix_sections_markup( $route, $from = 0 ) {
 	$out = array();
 	foreach ( array_keys( $route['sections'] ) as $i ) {
@@ -66,6 +72,7 @@ function fyntix_ensure_page( $path, $route = null ) {
 			$id       = wp_insert_post( wp_slash( array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
+				'post_author'  => fyntix_setup_author(),
 				'post_name'    => $seg,
 				'post_parent'  => $parent,
 				'post_title'   => $is_route ? trim( explode( ' | ', $route['title'] )[0] ) : ucwords( str_replace( '-', ' ', $seg ) ),
@@ -102,6 +109,7 @@ function fyntix_ensure_post( $path, $route, $listing ) {
 	$id = wp_insert_post( wp_slash( array(
 		'post_type'     => 'post',
 		'post_status'   => 'publish',
+		'post_author'   => fyntix_setup_author(),
 		'post_name'     => $slug,
 		'post_title'    => $title,
 		'post_excerpt'  => $route['description'],
@@ -172,6 +180,7 @@ function fyntix_blocks_auto_setup( $force = false ) {
 	} else {
 		$home_id = wp_insert_post( wp_slash( array(
 			'post_title'   => 'Home',
+			'post_author'  => fyntix_setup_author(),
 			'post_name'    => 'home',
 			'post_type'    => 'page',
 			'post_status'  => 'publish',
@@ -186,7 +195,7 @@ function fyntix_blocks_auto_setup( $force = false ) {
 	$blog_id = (int) get_option( 'page_for_posts' );
 	if ( ! $blog_id || ! get_post( $blog_id ) ) {
 		$existing = get_page_by_path( 'blog' );
-		$blog_id  = $existing ? $existing->ID : wp_insert_post( array( 'post_title' => 'Blogs', 'post_name' => 'blog', 'post_type' => 'page', 'post_status' => 'publish' ) );
+		$blog_id  = $existing ? $existing->ID : wp_insert_post( array( 'post_title' => 'Blogs', 'post_author' => fyntix_setup_author(), 'post_name' => 'blog', 'post_type' => 'page', 'post_status' => 'publish' ) );
 	}
 	if ( isset( $routes['/feed'] ) && ! has_block( 'fyntix/blog-index', $blog_id ) ) {
 		wp_update_post( wp_slash( array( 'ID' => $blog_id, 'post_title' => 'Blogs', 'post_content' => "<!-- wp:fyntix/blog-index /-->\n\n" . fyntix_sections_markup( $routes['/feed'], 1 ) ) ) );

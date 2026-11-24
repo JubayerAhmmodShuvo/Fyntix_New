@@ -6,25 +6,52 @@ carousels, cookie consent, navigation) as the React/Vite site in this repo.
 
 ## Install
 
-1. Upload and activate **`release/fyntix-blocks.zip`** (Plugins → Add New → Upload). It is about 16 MB
-   because it bundles the original images and short videos from `public/`. If your host's upload
-   limit is lower, upload the unzipped `fyntix-blocks` folder over SFTP instead.
+1. Upload and activate **`release/fyntix-blocks.zip`** (Plugins → Add New → Upload). It is about 4.3 MB.
 2. Upload and activate **`release/fyntix-theme.zip`** (Appearance → Themes → Add New → Upload).
-3. When the plugin is activated it creates the **Home** page with every section in the original order,
-   creates the **Blog** page, and sets Settings → Reading (static front page plus posts page).
-   Then set Settings → Permalinks to "Post name".
+3. On the first request after activation the plugin builds the whole site:
+   - **Home** (front page) with every original home section, in order, plus its footer.
+   - **Every other original route** (91 in total, from `src/data/routes.json`) with the same URLs:
+     `/work/`, the 7 case studies (`/work/<client>/<slug>/`), `/services/` and its 5 detail pages,
+     `/about/`, `/careers/`, `/contact/`, `/privacy-policy/`, `/terms/`, `/cookie-policy/`,
+     `/data-protection/`, and the archived pages (`/agent-mesh/`, `/brand/`, `/compare/…`, `/industries/…`,
+     `/webinars/…` – these are `noindex` like the original).
+   - **Blog at `/feed/`**: the 59 original articles are imported as Posts at `/feed/<slug>/`.
+     New posts you write appear first on `/feed/` in the original card/list design.
+   - **Permalinks** `/feed/%postname%/` (RSS moves to `/rss/`), unknown URLs return the original
+     "Page not found" view. URL-only parents such as `/work/smartrent/` are placeholder pages that 404,
+     as on the original. WordPress' sample post/page are removed on a fresh install.
+4. **Media**: images and videos are not inside the zip. The plugin imports them (351 files, ~30 MB) into
+   `wp-content/uploads/fyntix-media/` and the Media Library in the background (WP-Cron), or immediately via
+   the **Import now** button in the admin notice. Until that finishes they load from
+   `https://fyntixtest.vercel.app` (change with `define( 'FYNTIX_MEDIA_SOURCE', 'https://…' );`).
+
+## Editing
+
+- Each page is a list of blocks. Original sections are **Fyntix: Original section** blocks (home uses named
+  blocks such as **Fyntix: Hero**). Select one and the sidebar shows every **text**, **image**
+  (with *Replace image* from the Media Library) and **link** in it. Blocks can be added (inserter →
+  "Fyntix"), moved and removed like any block; *Section → Original section to show* picks any section
+  of any original page (e.g. a CTA or a footer) for a new page. Pages without a footer section get
+  the default footer automatically.
+- **Fyntix SEO** panel (Page/Post sidebar): SEO title and meta description per page.
+- **Forms** (contact: project / join the team / everything else, webinars) post to
+  `/wp-json/fyntix/v1/enquiry`. Each enquiry is saved under **Enquiries** in the admin and emailed with
+  `wp_mail` to the admin email (or the `fyntix_enquiry_email` option). Install an SMTP plugin on hosts
+  where PHP mail does not deliver. Uploaded CVs go to a private, non-guessable folder.
+- If the plugin is deactivated the theme still shows readable pages (title, text, blog list) and an
+  admin notice asks for the plugin.
 
 ## How it works
 
 | Piece | What it does |
 |---|---|
-| `fyntix-blocks/blocks/<section>/template.html` | The original section markup, taken from `public/page-data/home.json` (the exact HTML the React app renders) |
-| `fields.json` + block attributes | Every text and image in a section is a block attribute you can edit in the block sidebar. Edited values replace the original strings on the server, so all text stays in the HTML for SEO |
-| `fyntix/app` block | Reproduces the DOM shell from `src/main.tsx`: `#root`, `#canvas-wrapper`, `.replica-shell > main#main-content`, the navigation and the overlays |
-| `assets/app/fyntix-app.js` / `.css` | Built from `wordpress/frontend/wp-main.tsx`, which calls the original `connectMotion`, `connectContent`, `Navigation`, `CookieConsent` and `VideoDialog`. Three.js is a single shared chunk (`fyntix-three.js`) |
-| Navigation | Server-rendered from the React component at build time, then hydrated |
-| Blog | `fyntix/blog-index` and `fyntix/blog-article` output the original `/feed` and article markup (`blogs.css`) with WordPress posts |
-| SEO | Server-side title, description, Open Graph, Twitter and JSON-LD (the same fields as `src/seo.ts`). Turned off automatically when Yoast, Rank Math, SEOPress or AIOSEO is active |
+| `fyntix-blocks/pages/<route>/<n>.html` + `.json` | The original rendered markup of every section of every route (`public/page-data/*.json`) and its editable fields |
+| `fyntix/section` block | Renders one of those sections, swapping edited texts, images and links on the server (all copy stays in the HTML) |
+| `fyntix-blocks/blocks/<section>/` | The home page sections as named blocks |
+| `fyntix/app` block | The DOM shell from `src/main.tsx`; picks the route's scene, navigation state, main classes and background |
+| `assets/app/fyntix-app.js` / `.css` | Built from `wordpress/frontend/wp-main.tsx`, which calls the original `connectMotion`, `connectContent`, `Navigation`, `CookieConsent` and `VideoDialog`. Three.js is a single shared chunk |
+| Navigation | Server-rendered from the React component at build time for every route, then hydrated |
+| SEO | `includes/seo.php` is a port of `src/seo.ts`: title, description, robots, Open Graph, Twitter, article times, canonical and JSON-LD (Organization, WebSite, page type, BlogPosting/Article, breadcrumbs). Off when Yoast, Rank Math, SEOPress or AIOSEO is active |
 
 ## Rebuild after changing the original site
 
