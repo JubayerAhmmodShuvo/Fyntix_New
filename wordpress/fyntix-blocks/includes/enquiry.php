@@ -65,7 +65,11 @@ function fyntix_handle_enquiry( WP_REST_Request $req ) {
 
 	$values = array();
 	foreach ( $forms[ $form ]['fields'] as $name => $required ) {
-		$v = 'message' === $name || 'notes' === $name ? sanitize_textarea_field( (string) $req->get_param( $name ) ) : sanitize_text_field( (string) $req->get_param( $name ) );
+		$raw = $req->get_param( $name );
+		$raw = is_scalar( $raw ) ? (string) $raw : '';
+		$v   = 'message' === $name || 'notes' === $name ? sanitize_textarea_field( $raw ) : sanitize_text_field( $raw );
+		// Whitespace-only (incl. non-breaking spaces) counts as empty.
+		$v = trim( preg_replace( '/^[\s\x{00A0}\x{200B}]+|[\s\x{00A0}\x{200B}]+$/u', '', $v ) ?? $v );
 		if ( $required && '' === $v ) {
 			return $fail( 'Please fill in all required fields.' );
 		}

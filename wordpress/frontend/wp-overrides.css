@@ -3,3 +3,14 @@
 .wp-site-blocks { padding: 0 !important; margin: 0 !important; }
 .wp-site-blocks > * + * { margin-block-start: 0 !important; }
 .skip-link.screen-reader-text { position: absolute !important; clip: rect(1px,1px,1px,1px); width: 1px; height: 1px; overflow: hidden; }
+
+/* Contact / webinar form success toast (wp-main.tsx). */
+.fyntix-form-toast{position:fixed;z-index:100000;right:24px;bottom:24px;display:flex;align-items:center;gap:12px;max-width:min(420px,calc(100vw - 32px));padding:14px 14px 14px 16px;border-radius:14px;background:#141414;color:#fff;border:1px solid rgba(255,255,255,.1);box-shadow:0 16px 40px rgba(0,0,0,.28);font-family:Inter Display,sans-serif;font-size:.95rem;line-height:1.4;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fyntix-form-toast.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.fyntix-form-toast__icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:rgba(52,199,89,.16);color:#34c759}
+.fyntix-form-toast__text{margin:0;flex:1 1 auto;color:#fff;font-weight:500}
+.fyntix-form-toast__close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:9999px;background:transparent;color:rgba(255,255,255,.7);font-size:22px;line-height:1;cursor:pointer}
+.fyntix-form-toast__close:hover{color:#fff;background:rgba(255,255,255,.1)}
+.fyntix-form-toast__close:focus-visible{outline:2px solid #f75d3b;outline-offset:2px}
+@media (max-width:767px){.fyntix-form-toast{right:16px;left:16px;bottom:16px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.fyntix-form-toast{transition:none}}
