@@ -255,8 +255,32 @@ function fyntix_blocks_auto_setup( $force = false ) {
 register_activation_hook( FYNTIX_BLOCKS_FILE, function () {
 	update_option( 'fyntix_flush_rewrites', 1 );
 } );
+/**
+ * Content refresh 1 (plugin 3.1.2): the privacy policy said "delivers this ChatGPT Sites website".
+ * Section markup comes from the plugin files, so the new wording shows as soon as the plugin is
+ * updated. If an editor saved that paragraph as a text override on a block, the override is
+ * reworded the same way; every other edit is left alone. Runs once.
+ */
+function fyntix_refresh_hosting_wording() {
+	if ( '1' === get_option( 'fyntix_content_refresh' ) ) {
+		return;
+	}
+	update_option( 'fyntix_content_refresh', '1' );
+	global $wpdb;
+	$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE '%ChatGPT Sites%' AND post_type IN ('page','post','wp_block','revision')" ); // phpcs:ignore
+	foreach ( $ids as $id ) {
+		$content = (string) get_post_field( 'post_content', $id, 'raw' );
+		$new     = str_replace( array( 'delivers this ChatGPT Sites website', 'ChatGPT Sites website' ), array( 'delivers this website', 'website' ), $content );
+		if ( $new !== $content ) {
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $id ) ); // phpcs:ignore
+			clean_post_cache( $id );
+		}
+	}
+}
+
 // Runs on the first request after activation/upgrade, once our init hooks (blocks,
 // /feed rewrites) are in place, then flushes rewrite rules with them.
+add_action( 'init', 'fyntix_refresh_hosting_wording', 100 );
 add_action( 'init', function () {
 	if ( (int) get_option( 'fyntix_blocks_setup_version' ) < FYNTIX_SETUP_VERSION ) {
 		fyntix_blocks_auto_setup();
