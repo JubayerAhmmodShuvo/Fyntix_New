@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FYNTIX_SETUP_VERSION', 4 );
+define( 'FYNTIX_SETUP_VERSION', 5 );
 define( 'FYNTIX_REWRITE_VERSION', 5 );
 
 /** Homepage block markup: every section from the original home page, in order. */
@@ -22,6 +22,20 @@ function fyntix_get_homepage_content() {
 		$out[] = '<!-- wp:fyntix/' . $s . ' /-->';
 	}
 	return implode( "\n\n", $out );
+}
+
+/**
+ * Post date for an imported route: the original modified date at 09:00, but never in the
+ * future (a future date would make WordPress schedule the page instead of publishing it,
+ * so it would 404 until then).
+ */
+function fyntix_route_date( $route ) {
+	$now = current_time( 'mysql' );
+	if ( empty( $route['modified'] ) ) {
+		return $now;
+	}
+	$date = $route['modified'] . ' 09:00:00';
+	return $date > $now ? $now : $date;
 }
 
 /** Owner for created content: the first administrator (setup can run before anyone is logged in). */
@@ -78,7 +92,7 @@ function fyntix_ensure_page( $path, $route = null ) {
 				'post_title'   => $is_route ? trim( explode( ' | ', $route['title'] )[0] ) : ucwords( str_replace( '-', ' ', $seg ) ),
 				'post_excerpt' => $is_route ? $route['description'] : '',
 				'post_content' => $is_route ? fyntix_sections_markup( $route ) : '',
-				'post_date'    => $is_route && $route['modified'] ? $route['modified'] . ' 09:00:00' : current_time( 'mysql' ),
+				'post_date'    => $is_route ? fyntix_route_date( $route ) : current_time( 'mysql' ),
 			) ) );
 			if ( is_wp_error( $id ) || ! $id ) {
 				return 0;
@@ -114,7 +128,7 @@ function fyntix_ensure_post( $path, $route, $listing ) {
 		'post_title'    => $title,
 		'post_excerpt'  => $route['description'],
 		'post_content'  => fyntix_sections_markup( $route ),
-		'post_date'     => $route['modified'] ? $route['modified'] . ' 09:00:00' : current_time( 'mysql' ),
+		'post_date'     => fyntix_route_date( $route ),
 		'menu_order'    => (int) ( $listing['order'] ?? 999 ),
 		'post_category' => $cat ? array( $cat ) : array(),
 	) ) );
@@ -168,6 +182,11 @@ function fyntix_blocks_auto_setup( $force = false ) {
 		if ( get_option( 'fyntix_sample_post_done' ) && false !== strpos( $p->post_content, 'Fyntix is a business growth agency connecting' ) ) {
 			wp_delete_post( $p->ID, true ); // v1/v2 placeholder post
 		}
+	}
+
+	// Pages/posts an earlier run left scheduled (route date later than the site clock): publish them now.
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => 'future', 'numberposts' => -1, 'meta_key' => '_fyntix_route' ) ) as $scheduled ) { // phpcs:ignore
+		wp_update_post( array( 'ID' => $scheduled->ID, 'post_status' => 'publish', 'post_date' => current_time( 'mysql' ), 'post_date_gmt' => current_time( 'mysql', true ) ) );
 	}
 
 	// Home.

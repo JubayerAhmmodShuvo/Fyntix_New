@@ -3,7 +3,7 @@
  * Plugin Name: Fyntix Blocks
  * Plugin URI: https://fyntix.com
  * Description: The original Fyntix site sections as server-rendered Gutenberg blocks, with the original CSS, Three.js particles, GSAP motion, tabs and carousels.
- * Version: 3.1.0
+ * Version: 3.1.1
  * Author: Fyntix Team
  * License: GPL v2 or later
  * Text Domain: fyntix-blocks
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FYNTIX_BLOCKS_VERSION', '3.1.0' );
+define( 'FYNTIX_BLOCKS_VERSION', '3.1.1' );
 define( 'FYNTIX_BLOCKS_FILE', __FILE__ );
 define( 'FYNTIX_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FYNTIX_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
