@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FYNTIX_SETUP_VERSION', 3 );
+define( 'FYNTIX_SETUP_VERSION', 4 );
 define( 'FYNTIX_REWRITE_VERSION', 5 );
 
 /** Homepage block markup: every section from the original home page, in order. */

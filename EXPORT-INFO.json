@@ -1,12 +1,23 @@
 {
   "brand": "Fyntix",
-  "sourceCommit": "b10559f1833d483c4ca0b1867ed0467cd990c2aa",
-  "exportDate": "2026-11-24",
-  "target": "vercel",
-  "siteIdentity": "New project required; original account identity excluded",
+  "exportDate": "2026-12-14",
+  "sourceCommit": "348c99508fe9a8f243e0e9f923473bcdd590f8d1",
+  "target": "vercel-drop",
+  "exportType": "editable-source-with-bundled-assets",
+  "siteIdentity": "No linked ChatGPT or Vercel project identity",
+  "origin": "https://fyntix.example",
   "forms": "No submission backend; contact info@fyntix.com",
-  "includedFixes": [
-    "Restored original Stories section",
-    "Visible left and right Stories carousel arrows"
-  ]
+  "includedUpdates": [
+    "Fanshawe Driving School Work card and detailed interactive case study",
+    "Allow Cookies and Don't Allow consent button labels",
+    "Original Stories carousel and navigation controls",
+    "All other current page content, assets, styles and metadata"
+  ],
+  "runtime": "Node.js 24.x",
+  "buildOutput": "dist",
+  "verificationCommand": "node --test scripts/privacy-metadata.test.mjs scripts/fanshawe-case-study.test.mjs",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "deployment": "Upload this ZIP directly at https://vercel.com/drop while signed in"
 }

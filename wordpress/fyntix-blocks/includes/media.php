@@ -38,7 +38,9 @@ function fyntix_media_local_dir() {
 function fyntix_media_url() {
 	static $url = null;
 	if ( null === $url ) {
-		$url = get_option( 'fyntix_media_complete' ) === fyntix_media_signature()
+		// Once a full import has finished, media stays local; files added by a later plugin
+		// update are imported right after the update (see fyntix_media_import_batch).
+		$url = get_option( 'fyntix_media_complete' )
 			? untrailingslashit( set_url_scheme( fyntix_media_local_dir()[1] ) )
 			: untrailingslashit( apply_filters( 'fyntix_media_source', FYNTIX_MEDIA_SOURCE ) );
 	}
@@ -64,6 +66,14 @@ function fyntix_media_import_batch( $seconds = 15 ) {
 	set_transient( 'fyntix_media_lock', 1, $seconds + 30 );
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	list( $dir ) = fyntix_media_local_dir();
+	if ( get_option( 'fyntix_media_pos_sig' ) !== $sig ) {
+		// A plugin update shipped a different media list: walk it again from the start
+		// (files already on disk with the right size are skipped).
+		update_option( 'fyntix_media_pos_sig', $sig, false );
+		update_option( 'fyntix_media_pos', 0, false );
+		update_option( 'fyntix_media_failed', array(), false );
+		update_option( 'fyntix_media_retries', 0, false );
+	}
 	$pos    = (int) get_option( 'fyntix_media_pos' );
 	$start  = microtime( true );
 	$failed = (array) get_option( 'fyntix_media_failed', array() );

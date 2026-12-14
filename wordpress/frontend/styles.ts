@@ -16,6 +16,7 @@ import '../../src/spartan-thumbnail.css';
 import '../../src/spartan-charts.css';
 import '../../src/sidekik-charts.css';
 import '../../src/pmt-case-study.css';
+import '../../src/fanshawe-case-study.css';
 import '../../src/blogs.css';
 import '../../src/brown-boys-case-study.css';
 import '../../src/kent-state-case-study.css';

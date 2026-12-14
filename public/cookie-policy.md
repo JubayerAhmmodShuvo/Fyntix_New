@@ -30,7 +30,7 @@ Any storage required by the hosting or security infrastructure is controlled by 
 
 ## Choose or change your preferences
 
-On your first visit, choose “Reject optional”, “Customise” or “Allow videos”. The settings panel shows necessary preferences separately from optional Vimeo media. Optional media is off until you choose to allow it.
+On your first visit, choose “Don't Allow”, “Customise” or “Allow Cookies”. The settings panel shows necessary preferences separately from optional Vimeo media. Optional media is off until you choose to allow it.
 
 Use “Cookie settings” in the footer or the control below whenever you want to review, save or withdraw your choice. Rejecting optional media prevents new Vimeo players from loading and removes an open player. Closing the settings panel without saving leaves your previous choice unchanged.
 

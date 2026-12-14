@@ -62,7 +62,7 @@ export function CookieConsent({ request }: { request: number }) {
     {view === 'banner' && <section className="fyntix-cookie-banner" aria-labelledby="fyntix-cookie-heading">
       <div className="fyntix-cookie-copy"><h2 id="fyntix-cookie-heading">Your privacy at Fyntix</h2>
         <p>We use a necessary cookie to remember your choice. Optional Vimeo videos stay blocked until you allow them. This site currently has no analytics or advertising tags. <a href="/cookie-policy">Read our cookie policy</a>.</p></div>
-      <div className="fyntix-cookie-actions"><button type="button" onClick={() => select(false)}>Reject optional</button><button type="button" onClick={openSettings}>Customise</button><button type="button" onClick={() => select(true)}>Allow videos</button></div>
+      <div className="fyntix-cookie-actions"><button type="button" onClick={() => select(false)}>Don't Allow</button><button type="button" onClick={openSettings}>Customise</button><button type="button" onClick={() => select(true)}>Allow Cookies</button></div>
     </section>}
     {view === 'settings' && <dialog className="fyntix-cookie-dialog" ref={dialog} aria-labelledby="fyntix-settings-heading" aria-describedby="fyntix-settings-description" onCancel={event => { event.preventDefault(); dismiss(); }}>
       <div className="fyntix-cookie-dialog-heading"><div><p className="fyntix-privacy-eyebrow">Fyntix · Your privacy</p><h2 id="fyntix-settings-heading">Cookie settings</h2></div><button type="button" onClick={dismiss}>Close</button></div>
@@ -71,7 +71,7 @@ export function CookieConsent({ request }: { request: number }) {
       <div className="fyntix-cookie-category"><label><input type="checkbox" checked={externalMedia} onChange={event => setExternalMedia(event.target.checked)} aria-describedby="fyntix-media-description" /><span>External media <small>Optional · Vimeo</small></span></label><p id="fyntix-media-description">Allows Vimeo video players to load. Vimeo receives technical information such as your IP address and may use cookies or storage under its own privacy policy.</p></div>
       <p>We do not currently load analytics or advertising tags on this website. Our SEO and paid advertising services for clients do not activate tracking on this site.</p>
       <p><a href="/cookie-policy">Cookie policy</a> · <a href="/privacy-policy">Privacy policy</a></p>
-      <div className="fyntix-cookie-actions"><button type="button" onClick={() => select(false)}>Reject optional</button><button type="button" onClick={() => select(externalMedia)}>Save settings</button></div>
+      <div className="fyntix-cookie-actions"><button type="button" onClick={() => select(false)}>Don't Allow</button><button type="button" onClick={() => select(externalMedia)}>Save settings</button></div>
     </dialog>}
     {notice && <p className="replica-toast" role="status">{notice}</p>}
   </>, document.body);

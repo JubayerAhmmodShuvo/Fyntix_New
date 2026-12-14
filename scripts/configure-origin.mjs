@@ -5,7 +5,7 @@ const sitePath = 'src/data/site.json';
 const site = JSON.parse(await readFile(sitePath, 'utf8'));
 const argument = process.argv[2];
 const candidate = argument === '--auto'
-  ? process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+  ? process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VITE_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || process.env.VITE_VERCEL_URL
   : argument;
 if (!candidate) {
   if (site.origin === 'https://fyntix.example') console.warn('Set SITE_URL to your new public site URL before publishing. See README.md.');

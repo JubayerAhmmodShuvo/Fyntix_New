@@ -6,6 +6,7 @@ import type { ShowVideo } from './motion';
 import { connectGrowth } from './growth';
 import { connectPostResults } from './results';
 import { connectBwLawCharts, connectCaseCharts } from './bw-law-charts';
+import { connectFanshaweReport } from './fanshawe-case-study';
 
 export type Page = { path: string; title: string; description: string; classes: string; sections: { tag: string; attributes: Record<string, string>; html: string }[] };
 export const HumanContent = memo(function HumanContent({ page }: { page: Page }) {
@@ -187,7 +188,7 @@ function mobileFeatureGrids(main: HTMLElement): Dispose {
 }
 
 export function connectContent(main: HTMLElement, cookies: () => void, video: ShowVideo): Dispose {
-  const clean = [contact(main), forms(main), mobileFeatureGrids(main), connectGrowth(main), connectPostResults(main), connectBwLawCharts(main), connectCaseCharts(main, 'smartrent'), connectCaseCharts(main, 'spartan-plumbing'), connectCaseCharts(main, 'sidekik'), connectCaseCharts(main, 'property-management-toronto'), connectCaseCharts(main, 'brown-boys-motor-club'), connectCaseCharts(main, 'kent-state-university')];
+  const clean = [contact(main), forms(main), mobileFeatureGrids(main), connectGrowth(main), connectPostResults(main), connectBwLawCharts(main), connectCaseCharts(main, 'smartrent'), connectCaseCharts(main, 'spartan-plumbing'), connectCaseCharts(main, 'sidekik'), connectCaseCharts(main, 'property-management-toronto'), connectCaseCharts(main, 'brown-boys-motor-club'), connectCaseCharts(main, 'kent-state-university'), connectCaseCharts(main, 'fanshawe-driving-school'), connectFanshaweReport(main)];
   const archive = main.querySelector('#archive');
   let archiveLimit = 10;
   const cards = Array.from(main.querySelectorAll<HTMLElement>('.team-member-card article[role=button]'));

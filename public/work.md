@@ -44,6 +44,16 @@ Fyntix’s SEO, PPC and conversion-design work for graduate business programmes.
 
 [View case study](https://fyntix.example/work/kent-state-university/higher-education-growth/)
 
+<!-- fanshawe-work:start -->
+## Fanshawe Driving School
+
+Driving growth. Month by month.
+
+$909,754 in reported net sales and 77.2% February-to-August growth. Explore Google Ads, Meta campaigns and the monthly business results.
+
+[Read the Fanshawe Driving School case study](/work/fanshawe-driving-school/paid-media-growth/)
+<!-- fanshawe-work:end -->
+
 ## Footer
 
 ### Pages

@@ -14,7 +14,7 @@ The website’s enquiry and application forms are not currently connected to a s
 
 ## Information involved in visiting the site
 
-Your browser sends technical information to the infrastructure that delivers this Vercel-hosted website. This can include an IP address, requested URL, request time and browser or device details needed to deliver pages and support security. Hosting providers may process operational and security logs under their own terms. Fyntix has not installed visitor analytics or advertising tags on this website.
+Your browser sends technical information to the infrastructure that delivers this ChatGPT Sites website. This can include an IP address, requested URL, request time and browser or device details needed to deliver pages and support security. Hosting providers may process operational and security logs under their own terms. Fyntix has not installed visitor analytics or advertising tags on this website.
 
 We store a first-party preference cookie to remember your cookie choice. Optional Vimeo players load only after you allow external media. Loading a player shares technical information with Vimeo, which may use its own cookies or storage. The [Cookie Policy](/cookie-policy) explains these choices and how to withdraw permission.
 

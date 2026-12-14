@@ -1,48 +1,63 @@
-# Fyntix — Vercel deployment project
+# Fyntix — Vercel Drop ZIP
 
-This ZIP contains the corrected Fyntix website source, including the restored Stories section, bundled images/fonts, current metadata and legal pages. It is configured for a Vercel build with Node.js 24.x.
+This is the updated Fyntix website packaged as a Vite project for Vercel Drop. It includes the Fanshawe Driving School case study, updated Work page, cookie buttons labeled “Allow Cookies” and “Don't Allow”, original Stories carousel, all existing pages and bundled assets.
 
-## Deploy with Vercel
+## Deploy this ZIP
 
-Unzip first. This is a Vercel project folder, not a ZIP that Vercel automatically imports as a hosted site.
+1. Sign in to Vercel and open https://vercel.com/drop.
+2. Drag `Fyntix-Vercel-Drop.zip` directly onto the page, or choose it from your files. You do not need to unzip it first.
+3. Select your team and enter a project name.
+4. Select **Deploy**. Vercel installs dependencies, builds the project and returns your live URL.
 
-Option A — CLI:
+The archive contains the source project. Vercel performs the build; no Git repository or local build is required. This package has not been deployed to a Vercel account by its preparation alone. Each new drop at vercel.com/drop creates a new project.
 
-1. Open a terminal in the extracted folder.
-2. Run `npx vercel@latest --prod`.
-3. Sign in to your Vercel account and create/link your own project when prompted.
+## Included deployment configuration
 
-Option B — dashboard:
+`vercel.json` provides these settings:
 
-1. Put the extracted project in a new Git repository in your own account.
-2. Import that repository in Vercel.
-3. Use the Vite preset, Node.js 24.x, install command `npm ci`, build command `npm run build`, and output directory `dist`.
+| Setting | Value |
+| --- | --- |
+| Framework | Vite |
+| Node.js | 24.x, selected by package.json |
+| Install command | npm ci |
+| Build command | npm run build |
+| Output directory | dist |
+| Page URLs | Clean URLs with trailing slashes |
 
-The supplied vercel.json includes these build settings and trailing-slash routing. No ChatGPT project identity, Vercel account identity or deployment credentials are included.
+The build generates page-specific HTML for every route, including nested Work case studies and blog articles. CSS, scripts, images and fonts are bundled. Generated output, installed dependencies, Git history and ChatGPT Site identity are excluded from the ZIP.
 
-## Public URL and SEO
+## Automatic Site URL
 
-The prebuild script uses SITE_URL if you set it. Otherwise it uses Vercel's VERCEL_PROJECT_PRODUCTION_URL, then VERCEL_URL. This updates canonical URLs, social URLs, internal absolute links, sitemap and AI-readable exports before building.
+The npm prebuild step runs `scripts/configure-origin.mjs --auto`. It chooses the first available value from:
 
-For a custom domain, set SITE_URL in the Vercel project to your final public origin, for example `https://www.your-domain.com`, then redeploy. Ensure Vercel's system environment variables are exposed to the build. Do not leave https://fyntix.example as the published canonical origin.
+1. SITE_URL
+2. VERCEL_PROJECT_PRODUCTION_URL
+3. VITE_VERCEL_PROJECT_PRODUCTION_URL
+4. VERCEL_URL
+5. VITE_VERCEL_URL
 
-Manual equivalent:
+The Vercel production domain is used for canonical URLs, the sitemap, metadata and absolute content links. No URL from the original ChatGPT account is retained. The source ZIP uses the neutral placeholder `https://fyntix.example`, which the deployment build replaces.
 
-`node scripts/configure-origin.mjs https://www.your-domain.com`
+For a custom domain, attach it to the Vercel project, optionally set SITE_URL to the full HTTPS domain, then redeploy. If system variables are disabled in your project, enable them in Environment Variables or provide SITE_URL before rebuilding.
 
-## Local build
+## Local verification (optional)
 
-- Node.js 24.x
-- `npm ci`
-- `npm run build`
-- `npm run preview`
-- Checks after a build: `node --test scripts/privacy-metadata.test.mjs`
+```sh
+npm ci
+node scripts/configure-origin.mjs https://YOUR-PRODUCTION-DOMAIN
+npm run build
+node --test scripts/privacy-metadata.test.mjs scripts/fanshawe-case-study.test.mjs
+```
 
-## Existing functionality
+All 12 project checks were verified during packaging. The Fanshawe reporting uses the reconciled monthly data included in `content/work/fanshawe-driving-school.json`.
 
-The source builds 91 static routes. Existing pages use generated route files; unknown URLs should stay 404 rather than all rewriting to the homepage. Images and fonts are bundled. Vimeo videos require internet access and permission in Cookie settings. Contact is info@fyntix.com; enquiry/application forms are not connected to a submission backend.
+## Existing website behavior
 
-Deployment documentation:
-https://vercel.com/docs/cli/deploy
-https://vercel.com/docs/builds/configure-a-build
-https://vercel.com/docs/environment-variables/system-environment-variables
+Optional Vimeo videos need an internet connection and visitor consent. Enquiry and application forms remain without a submission backend; the contact address is info@fyntix.com. Hosting the site on Vercel does not add a form backend.
+
+## Official documentation
+
+- Vercel Drop: https://vercel.com/docs/drop
+- Vite: https://vercel.com/docs/frameworks/frontend/vite
+- Project configuration: https://vercel.com/docs/project-configuration/vercel-json
+- System environment variables: https://vercel.com/docs/environment-variables/system-environment-variables

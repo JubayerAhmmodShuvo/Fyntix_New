@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173",
-    "build": "node scripts/compile-blogs.mjs && node scripts/compile-site-content.mjs && tsc --noEmit && vite build && node scripts/routes.mjs",
+    "build": "node scripts/compile-fanshawe.mjs && node scripts/compile-blogs.mjs && node scripts/compile-site-content.mjs && tsc --noEmit && vite build && node scripts/routes.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit",
     "prebuild": "node scripts/configure-origin.mjs --auto"
