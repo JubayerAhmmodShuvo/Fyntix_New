@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'FYNTIX_SETUP_VERSION', 5 );
-define( 'FYNTIX_REWRITE_VERSION', 5 );
+define( 'FYNTIX_REWRITE_VERSION', 6 );
 
 /** Homepage block markup: every section from the original home page, in order. */
 function fyntix_get_homepage_content() {

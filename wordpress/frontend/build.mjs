@@ -190,6 +190,10 @@ for (const [name, title, index] of blocks.home) {
 // site.webmanifest and robots.txt from the original public/ folder (served by includes/parity.php)
 fs.copyFileSync(path.join(pub, 'site.webmanifest'), path.join(chrome, 'site.webmanifest'));
 fs.copyFileSync(path.join(pub, 'robots.txt'), path.join(chrome, 'robots.txt'));
+fs.copyFileSync(path.join(pub, 'llms.txt'), path.join(chrome, 'llms.txt'));
+fs.copyFileSync(path.join(pub, 'llms-full.txt'), path.join(chrome, 'llms-full.txt'));
+// keep the 3.1.2 privacy wording (no 'ChatGPT Sites website') in the bundled llms files
+for (const f of ['llms.txt', 'llms-full.txt']) { const q = path.join(chrome, f); fs.writeFileSync(q, fs.readFileSync(q, 'utf8').replaceAll('delivers this ChatGPT Sites website', 'delivers this website')); }
 // main classes for the shell
 fs.writeFileSync(path.join(chrome, 'page-classes.json'), JSON.stringify({ home: home.classes, feed: JSON.parse(fs.readFileSync(path.join(pub, 'page-data/feed.json'), 'utf8')).classes }));
 // home posters / logos used by motion.ts at runtime
